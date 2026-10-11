@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import LogoTrack from "@/components/sections/LogoTrack";
 import NotificationSection from "@/components/sections/NotificationSection";
@@ -33,10 +34,8 @@ export default function Home() {
         <AnnualReportsSection />
       </main>
 
-      {/* Subtle Footer */}
-      <footer className="w-full border-t border-black/10 py-8 bg-white text-center font-calsans text-black/60 text-sm">
-        <p>© 2026 IEEE Student Branch SJCET. All rights reserved.</p>
-      </footer>
+      {/* IEEE Gradient Footer */}
+      <Footer />
     </div>
   );
 }
