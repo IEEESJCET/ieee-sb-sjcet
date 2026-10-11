@@ -49,16 +49,16 @@ const LOGOS: LogoItem[] = [
 
 export default function LogoTrack() {
   return (
-    <section className="w-full overflow-hidden border-y border-black/15 bg-white py-2 my-8 sm:my-14 lg:my-20 select-none">
-      <div className="w-full flex items-center h-[120px] sm:h-[160px] lg:h-[232px] overflow-hidden">
+    <section className="w-full overflow-hidden border-y border-black/15 bg-white py-2 mt-0 mb-8 sm:mb-10 lg:mb-14 select-none">
+      <div className="w-full flex items-center h-[110px] sm:h-[130px] lg:h-[150px] overflow-hidden">
         {/* Continuous Infinite Marquee Track moving from Right to Left */}
         <div className="flex items-center animate-logo-track shrink-0">
           {/* First set of logos */}
-          <div className="flex items-center gap-10 sm:gap-16 lg:gap-24 px-6 sm:px-12 lg:px-16 shrink-0">
+          <div className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0">
             {LOGOS.map((logo, index) => (
               <div
                 key={`logo-1-${index}`}
-                className="flex items-center justify-center shrink-0 h-[60px] sm:h-[80px] lg:h-[110px] w-auto max-w-[180px] sm:max-w-[240px] lg:max-w-[320px] transition-transform duration-300 hover:scale-105"
+                className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
               >
                 <Image
                   src={logo.src}
@@ -73,11 +73,11 @@ export default function LogoTrack() {
           </div>
 
           {/* Duplicate set for 100% seamless infinite scroll */}
-          <div className="flex items-center gap-10 sm:gap-16 lg:gap-24 px-6 sm:px-12 lg:px-16 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0" aria-hidden="true">
             {LOGOS.map((logo, index) => (
               <div
                 key={`logo-2-${index}`}
-                className="flex items-center justify-center shrink-0 h-[60px] sm:h-[80px] lg:h-[110px] w-auto max-w-[180px] sm:max-w-[240px] lg:max-w-[320px] transition-transform duration-300 hover:scale-105"
+                className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
               >
                 <Image
                   src={logo.src}
@@ -92,11 +92,11 @@ export default function LogoTrack() {
           </div>
 
           {/* Third set to ensure ultra-wide screens never run out of elements */}
-          <div className="flex items-center gap-10 sm:gap-16 lg:gap-24 px-6 sm:px-12 lg:px-16 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0" aria-hidden="true">
             {LOGOS.map((logo, index) => (
               <div
                 key={`logo-3-${index}`}
-                className="flex items-center justify-center shrink-0 h-[60px] sm:h-[80px] lg:h-[110px] w-auto max-w-[180px] sm:max-w-[240px] lg:max-w-[320px] transition-transform duration-300 hover:scale-105"
+                className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
               >
                 <Image
                   src={logo.src}

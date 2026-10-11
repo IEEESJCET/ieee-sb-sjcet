@@ -21,18 +21,18 @@ export default function Navbar() {
   const [societiesDropdownOpen, setSocietiesDropdownOpen] = useState(false);
 
   return (
-    <header className="w-full bg-white relative z-50 transition-all border-b border-black/5">
-      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between min-h-[90px] lg:h-[129px]">
-        {/* IEEE Logo Container with user metrics: width: 270.391px; height: 129px */}
-        <div className="flex w-[160px] sm:w-[220px] lg:w-[270.391px] h-[70px] sm:h-[90px] lg:h-[129px] items-center justify-center shrink-0">
+    <header className="w-full bg-white relative z-50 transition-all border-b border-black/5 h-[70px] lg:h-[88px] shrink-0">
+      <div className="w-full max-w-[1360px] h-full mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
+        {/* IEEE Logo Container: scaled cleanly for desktop */}
+        <div className="flex w-[150px] sm:w-[180px] lg:w-[200px] h-[60px] lg:h-[72px] items-center justify-center shrink-0">
           <Link href="/" className="relative w-full h-full flex items-center justify-center">
             <Image
               src="/icons/ieee-black.png"
               alt="IEEE Logo"
-              width={270}
-              height={129}
+              width={200}
+              height={72}
               priority
-              className="object-contain w-auto h-[48px] sm:h-[64px] lg:h-[84px] max-w-full"
+              className="object-contain w-auto h-[44px] sm:h-[50px] lg:h-[56px] max-w-full"
               style={{ width: "auto", height: "auto" }}
             />
           </Link>
@@ -40,7 +40,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden xl:flex items-center gap-4 2xl:gap-7 justify-center flex-1 px-4"
+          className="hidden xl:flex items-center gap-4 2xl:gap-6 justify-center flex-1 px-4"
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -54,11 +54,11 @@ export default function Navbar() {
                 >
                   <button
                     type="button"
-                    className="flex items-center gap-1 font-calsans text-black text-lg xl:text-xl 2xl:text-[26px] min-[1800px]:text-[32px] font-normal leading-normal hover:text-[#0066AF] transition-colors py-2 px-1 cursor-pointer"
+                    className="flex items-center gap-1 font-calsans text-black text-base lg:text-lg xl:text-xl font-normal leading-normal hover:text-[#0066AF] transition-colors py-2 px-1 cursor-pointer"
                     aria-expanded={societiesDropdownOpen}
                   >
                     <span>{link.name}</span>
-                    <ChevronDown className="w-4 h-4 2xl:w-5 2xl:h-5 transition-transform group-hover:rotate-180" />
+                    <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
                   </button>
 
                   {/* Dropdown Menu */}
@@ -113,7 +113,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`font-calsans text-lg xl:text-xl 2xl:text-[26px] min-[1800px]:text-[32px] font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${link.active
+                className={`font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${link.active
                   ? "text-[#0066AF]"
                   : "text-black hover:text-[#0066AF]"
                   }`}
@@ -130,7 +130,7 @@ export default function Navbar() {
             href="https://www.ieee.org/membership/join/index.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center border-[2px] border-black rounded-full px-7 py-2.5 font-calsans text-lg 2xl:text-2xl text-black hover:bg-black hover:text-white transition-all duration-200 active:scale-95"
+            className="inline-flex items-center justify-center border-[1.5px] border-black rounded-full px-5 py-2 font-calsans text-base lg:text-lg text-black hover:bg-black hover:text-white transition-all duration-200 active:scale-95"
           >
             Join IEEE
           </Link>
@@ -157,7 +157,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer Navigation (preserved) */}
       {mobileMenuOpen && (
         <div className="xl:hidden bg-white border-b border-black/10 px-6 py-6 transition-all duration-300">
           <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
