@@ -3,6 +3,8 @@ import HeroSection from "@/components/sections/HeroSection";
 import LogoTrack from "@/components/sections/LogoTrack";
 import NotificationSection from "@/components/sections/NotificationSection";
 import AboutSection from "@/components/sections/AboutSection";
+import WhyJoinSection from "@/components/sections/WhyJoinSection";
+import AnnualReportsSection from "@/components/sections/AnnualReportsSection";
 
 export default function Home() {
   return (
@@ -23,6 +25,12 @@ export default function Home() {
 
         {/* About Our Student Branch Section */}
         <AboutSection />
+
+        {/* Why Join IEEE? Section */}
+        <WhyJoinSection />
+
+        {/* Annual Reports Section */}
+        <AnnualReportsSection />
       </main>
 
       {/* Subtle Footer */}
