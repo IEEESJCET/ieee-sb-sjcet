@@ -1,16 +1,34 @@
+import Navbar from "@/components/layout/Navbar";
+import HeroSection from "@/components/sections/HeroSection";
+import LogoTrack from "@/components/sections/LogoTrack";
+import NotificationSection from "@/components/sections/NotificationSection";
+import AboutSection from "@/components/sections/AboutSection";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            IEEE SB SJCET Website Under Construction....
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            We are working on it. Please check back soon.
-          </p>
-        </div>
+    <div className="min-h-screen w-full bg-white text-black flex flex-col font-calsans antialiased overflow-x-hidden">
+      {/* Top Navigation */}
+      <Navbar />
+
+      {/* Main Content Area */}
+      <main className="flex-1 w-full flex flex-col">
+        {/* Hero Section */}
+        <HeroSection />
+
+        {/* Auto-moving Logo Track */}
+        <LogoTrack />
+
+        {/* Notification Box Section */}
+        <NotificationSection />
+
+        {/* About Our Student Branch Section */}
+        <AboutSection />
       </main>
+
+      {/* Subtle Footer */}
+      <footer className="w-full border-t border-black/10 py-8 bg-white text-center font-calsans text-black/60 text-sm">
+        <p>© 2026 IEEE Student Branch SJCET. All rights reserved.</p>
+      </footer>
     </div>
   );
 }
