@@ -48,62 +48,78 @@ export default function Navbar() {
               return (
                 <div
                   key={link.name}
-                  className="relative group"
+                  className="relative group py-2"
                   onMouseEnter={() => setSocietiesDropdownOpen(true)}
                   onMouseLeave={() => setSocietiesDropdownOpen(false)}
                 >
                   <button
                     type="button"
-                    className="flex items-center gap-1 font-calsans text-black text-base lg:text-lg xl:text-xl font-normal leading-normal hover:text-[#0066AF] transition-colors py-2 px-1 cursor-pointer"
+                    onClick={() => setSocietiesDropdownOpen((prev) => !prev)}
+                    className="flex items-center gap-1 font-calsans text-black text-base lg:text-lg xl:text-xl font-normal leading-normal hover:text-[#0066AF] transition-colors py-1 px-1 cursor-pointer"
                     aria-expanded={societiesDropdownOpen}
                   >
                     <span>{link.name}</span>
-                    <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
+                    <ChevronDown className={`w-4 h-4 transition-transform ${societiesDropdownOpen ? "rotate-180" : "group-hover:rotate-180"}`} />
                   </button>
 
-                  {/* Dropdown Menu */}
+                  {/* Dropdown Menu Container with zero-gap hover bridge */}
                   <div
-                    className={`absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-black/10 py-3 transition-all duration-200 z-50 ${societiesDropdownOpen
-                      ? "opacity-100 visible translate-y-0"
-                      : "opacity-0 invisible -translate-y-2 pointer-events-none"
+                    className={`absolute top-full left-0 pt-1 w-72 transition-all duration-200 z-50 ${societiesDropdownOpen
+                      ? "opacity-100 visible translate-y-0 pointer-events-auto"
+                      : "opacity-0 invisible -translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
                       }`}
                   >
-                    <Link
-                      href="#computer-society"
-                      className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
-                    >
-                      Computer Society (CS)
-                    </Link>
-                    <Link
-                      href="#ias"
-                      className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
-                    >
-                      Industry Applications (IAS)
-                    </Link>
-                    <Link
-                      href="#pes"
-                      className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
-                    >
-                      Power & Energy (PES)
-                    </Link>
-                    <Link
-                      href="#ras"
-                      className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
-                    >
-                      Robotics & Automation (RAS)
-                    </Link>
-                    <Link
-                      href="#wie"
-                      className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
-                    >
-                      Women in Engineering (WIE)
-                    </Link>
-                    <Link
-                      href="#sight"
-                      className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
-                    >
-                      SIGHT
-                    </Link>
+                    <div className="bg-white rounded-xl shadow-2xl border border-black/10 py-2.5 overflow-hidden">
+                      <Link
+                        href="/societies/cs"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        Computer Society (CS)
+                      </Link>
+                      <Link
+                        href="/societies/wie"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        Women in Engineering (WIE)
+                      </Link>
+                      <Link
+                        href="/societies/pes"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        Power & Energy (PES)
+                      </Link>
+                      <Link
+                        href="/societies/comsoc"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        Communications Society (COMSOC)
+                      </Link>
+                      <Link
+                        href="/societies/ras"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        Robotics & Automation (RAS)
+                      </Link>
+                      <Link
+                        href="/societies/ias"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        Industry Applications (IAS)
+                      </Link>
+                      <Link
+                        href="/societies/sight"
+                        onClick={() => setSocietiesDropdownOpen(false)}
+                        className="block px-5 py-2.5 font-calsans text-base hover:bg-[#0066AF]/10 hover:text-[#0066AF] transition-colors"
+                      >
+                        SIGHT
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );
@@ -174,42 +190,49 @@ export default function Navbar() {
                 {link.hasDropdown && (
                   <div className="pl-4 pt-1 pb-2 flex flex-col gap-2 border-l-2 border-[#0066AF]/20 ml-2">
                     <Link
-                      href="#computer-society"
+                      href="/societies/cs"
                       onClick={() => setMobileMenuOpen(false)}
                       className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
                     >
-                      Computer Society
+                      Computer Society (CS)
                     </Link>
                     <Link
-                      href="#ias"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Industry Applications (IAS)
-                    </Link>
-                    <Link
-                      href="#pes"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Power & Energy (PES)
-                    </Link>
-                    <Link
-                      href="#ras"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Robotics & Automation (RAS)
-                    </Link>
-                    <Link
-                      href="#wie"
+                      href="/societies/wie"
                       onClick={() => setMobileMenuOpen(false)}
                       className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
                     >
                       Women in Engineering (WIE)
                     </Link>
                     <Link
-                      href="#sight"
+                      href="/societies/pes"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                    >
+                      Power & Energy (PES)
+                    </Link>
+                    <Link
+                      href="/societies/comsoc"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                    >
+                      Communications Society (COMSOC)
+                    </Link>
+                    <Link
+                      href="/societies/ras"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                    >
+                      Robotics & Automation (RAS)
+                    </Link>
+                    <Link
+                      href="/societies/ias"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                    >
+                      Industry Applications (IAS)
+                    </Link>
+                    <Link
+                      href="/societies/sight"
                       onClick={() => setMobileMenuOpen(false)}
                       className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
                     >
