@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { name: "Execom", href: "/#execom" },
   { name: "Achievements", href: "/achievements" },
   { name: "Events", href: "/#events" },
-  { name: "Newsletter", href: "/#newsletter" },
+  { name: "Newsletter", href: "/newsletter" },
   { name: "SBA", href: "/#sba" },
 ];
 
@@ -28,6 +28,9 @@ export default function Navbar() {
     }
     if (href === "/achievements") {
       return pathname === "/achievements" || pathname?.startsWith("/achievements/");
+    }
+    if (href === "/newsletter") {
+      return pathname === "/newsletter" || pathname?.startsWith("/newsletter/");
     }
     return false;
   };
