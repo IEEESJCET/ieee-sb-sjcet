@@ -56,25 +56,25 @@ export default function Footer() {
                 Home
               </Link>
               <Link
-                href="#about"
+                href="/#about"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 About us
               </Link>
               <Link
-                href="#societies"
+                href="/societies/cs"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 Societies
               </Link>
               <Link
-                href="#execom"
+                href="/#execom"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 Execom
               </Link>
               <Link
-                href="#events"
+                href="/#events"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 Our Events
@@ -92,19 +92,19 @@ export default function Footer() {
                 Join IEEE
               </Link>
               <Link
-                href="#achievements"
+                href="/achievements"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 Achievements
               </Link>
               <Link
-                href="#newsletter"
+                href="/#newsletter"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 Newsletter
               </Link>
               <Link
-                href="#sba"
+                href="/#sba"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 SBA
