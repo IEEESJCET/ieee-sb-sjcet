@@ -36,11 +36,24 @@ export default function SocietyPageContent({ society }: SocietyPageContentProps)
               />
             </div>
 
-            {/* Right: <Content> text */}
-            <div className="w-full md:w-1/2 flex items-center justify-center text-center">
-              <span className="font-calsans text-black text-3xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal leading-none tracking-wide select-none">
-                &lt;Content&gt;
-              </span>
+            {/* Right: Content text */}
+            <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left justify-center">
+              {society.about ? (
+                <div className="flex flex-col gap-3 max-w-[560px]">
+                  {society.tagline && (
+                    <h2 className="font-calsans text-2xl sm:text-3xl lg:text-4xl text-neutral-900 font-normal italic tracking-tight">
+                      {society.tagline}
+                    </h2>
+                  )}
+                  <p className="font-sans text-neutral-700 text-sm sm:text-base lg:text-lg leading-relaxed">
+                    {society.about}
+                  </p>
+                </div>
+              ) : (
+                <span className="font-calsans text-black text-3xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal leading-none tracking-wide select-none">
+                  &lt;Content&gt;
+                </span>
+              )}
             </div>
           </div>
         </section>
