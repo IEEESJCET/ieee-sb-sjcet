@@ -3,22 +3,36 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { name: "Home", href: "/", active: true },
-  { name: "About us", href: "#about" },
-  { name: "Societies", href: "#societies", hasDropdown: true },
-  { name: "Execom", href: "#execom" },
-  { name: "Achievements", href: "#achievements" },
-  { name: "Events", href: "#events" },
-  { name: "Newsletter", href: "#newsletter" },
-  { name: "SBA", href: "#sba" },
+  { name: "Home", href: "/" },
+  { name: "About us", href: "/#about" },
+  { name: "Societies", href: "/societies/cs", hasDropdown: true },
+  { name: "Execom", href: "/#execom" },
+  { name: "Achievements", href: "/achievements" },
+  { name: "Events", href: "/#events" },
+  { name: "Newsletter", href: "/#newsletter" },
+  { name: "SBA", href: "/#sba" },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [societiesDropdownOpen, setSocietiesDropdownOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isLinkActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    if (href === "/achievements") {
+      return pathname === "/achievements" || pathname?.startsWith("/achievements/");
+    }
+    return false;
+  };
+
+  const isSocietiesActive = pathname?.startsWith("/societies");
 
   return (
     <header className="w-full bg-white relative z-50 transition-all border-b border-black/5 h-[70px] lg:h-[88px] shrink-0">
@@ -55,7 +69,9 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setSocietiesDropdownOpen((prev) => !prev)}
-                    className="flex items-center gap-1 font-calsans text-black text-base lg:text-lg xl:text-xl font-normal leading-normal hover:text-[#0066AF] transition-colors py-1 px-1 cursor-pointer"
+                    className={`flex items-center gap-1 font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-1 px-1 cursor-pointer ${
+                      isSocietiesActive ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
+                    }`}
                     aria-expanded={societiesDropdownOpen}
                   >
                     <span>{link.name}</span>
@@ -129,10 +145,11 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${link.active
-                  ? "text-[#0066AF]"
-                  : "text-black hover:text-[#0066AF]"
-                  }`}
+                className={`font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${
+                  isLinkActive(link.href)
+                    ? "text-[#0066AF]"
+                    : "text-black hover:text-[#0066AF]"
+                }`}
               >
                 {link.name}
               </Link>
@@ -177,17 +194,20 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="xl:hidden bg-white border-b border-black/10 px-6 py-6 transition-all duration-300">
           <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((link) => (
-              <div key={link.name}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block font-calsans text-2xl py-2 ${link.active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
+            {NAV_LINKS.map((link) => {
+              const active = link.hasDropdown ? isSocietiesActive : isLinkActive(link.href);
+              return (
+                <div key={link.name}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block font-calsans text-2xl py-2 ${
+                      active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
                     }`}
-                >
-                  {link.name}
-                </Link>
-                {link.hasDropdown && (
+                  >
+                    {link.name}
+                  </Link>
+                  {link.hasDropdown && (
                   <div className="pl-4 pt-1 pb-2 flex flex-col gap-2 border-l-2 border-[#0066AF]/20 ml-2">
                     <Link
                       href="/societies/cs"
@@ -241,7 +261,8 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
-            ))}
+            );
+          })}
             <div className="pt-4 border-t border-black/10">
               <Link
                 href="https://www.ieee.org/membership/join/index.html"

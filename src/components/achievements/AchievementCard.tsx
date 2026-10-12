@@ -1,0 +1,44 @@
+import React from "react";
+import Image from "next/image";
+import type { AchievementItem } from "@/config/achievements";
+
+interface AchievementCardProps {
+  achievement: AchievementItem;
+}
+
+export default function AchievementCard({ achievement }: AchievementCardProps) {
+  return (
+    <article
+      className="w-full rounded-[16px] min-[400px]:rounded-[20px] sm:rounded-[24px] md:rounded-[28px] lg:rounded-[31.125px] p-2.5 min-[380px]:p-3 sm:p-5 md:p-6 lg:p-7 xl:p-8 flex flex-col items-center justify-between shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:scale-[1.01]"
+      style={{
+        background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
+      }}
+    >
+      {/* Inner White Container (<photo>) */}
+      <div
+        className="relative w-full aspect-[455.88/483.61] rounded-[14px] min-[400px]:rounded-[16px] sm:rounded-[22px] md:rounded-[28px] lg:rounded-[34.782px] bg-white flex items-center justify-center shadow-md p-2 sm:p-4 overflow-hidden shrink-0"
+      >
+        {achievement.image ? (
+          <Image
+            src={achievement.image}
+            alt={achievement.alt || achievement.title || "Achievement photo"}
+            fill
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 30vw"
+            className="object-cover"
+          />
+        ) : (
+          <span className="font-calsans text-black text-xs min-[380px]:text-sm sm:text-xl md:text-2xl lg:text-3xl xl:text-[34px] font-normal tracking-wide select-none">
+            &lt;photo&gt;
+          </span>
+        )}
+      </div>
+
+      {/* Details Container (<evnt name & details>) */}
+      <div className="w-full flex-1 flex items-center justify-center text-center px-1 sm:px-2 pt-2.5 min-[380px]:pt-3 sm:pt-4 md:pt-5 lg:pt-6 pb-0.5 sm:pb-1 min-h-[38px] sm:min-h-[52px] md:min-h-[64px] lg:min-h-[80px]">
+        <p className="font-calsans text-white text-[11px] min-[380px]:text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl 2xl:text-[28px] font-normal leading-tight sm:leading-snug tracking-tight text-center select-none break-words">
+          {achievement.title || "<evnt name & details>"}
+        </p>
+      </div>
+    </article>
+  );
+}
