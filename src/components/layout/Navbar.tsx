@@ -69,9 +69,8 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setSocietiesDropdownOpen((prev) => !prev)}
-                    className={`flex items-center gap-1 font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-1 px-1 cursor-pointer ${
-                      isSocietiesActive ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
-                    }`}
+                    className={`flex items-center gap-1 font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-1 px-1 cursor-pointer ${isSocietiesActive ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
+                      }`}
                     aria-expanded={societiesDropdownOpen}
                   >
                     <span>{link.name}</span>
@@ -145,11 +144,10 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${
-                  isLinkActive(link.href)
-                    ? "text-[#0066AF]"
-                    : "text-black hover:text-[#0066AF]"
-                }`}
+                className={`font-calsans text-base lg:text-lg xl:text-xl font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${isLinkActive(link.href)
+                  ? "text-[#0066AF]"
+                  : "text-black hover:text-[#0066AF]"
+                  }`}
               >
                 {link.name}
               </Link>
@@ -201,68 +199,67 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block font-calsans text-2xl py-2 ${
-                      active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
-                    }`}
+                    className={`block font-calsans text-2xl py-2 ${active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
+                      }`}
                   >
                     {link.name}
                   </Link>
                   {link.hasDropdown && (
-                  <div className="pl-4 pt-1 pb-2 flex flex-col gap-2 border-l-2 border-[#0066AF]/20 ml-2">
-                    <Link
-                      href="/societies/cs"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Computer Society (CS)
-                    </Link>
-                    <Link
-                      href="/societies/wie"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Women in Engineering (WIE)
-                    </Link>
-                    <Link
-                      href="/societies/pes"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Power & Energy (PES)
-                    </Link>
-                    <Link
-                      href="/societies/comsoc"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Communications Society (COMSOC)
-                    </Link>
-                    <Link
-                      href="/societies/ras"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Robotics & Automation (RAS)
-                    </Link>
-                    <Link
-                      href="/societies/ias"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      Industry Applications (IAS)
-                    </Link>
-                    <Link
-                      href="/societies/sight"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                    >
-                      SIGHT
-                    </Link>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                    <div className="pl-4 pt-1 pb-2 flex flex-col gap-2 border-l-2 border-[#0066AF]/20 ml-2">
+                      <Link
+                        href="/societies/cs"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        Computer Society (CS)
+                      </Link>
+                      <Link
+                        href="/societies/wie"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        Women in Engineering (WIE)
+                      </Link>
+                      <Link
+                        href="/societies/pes"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        Power & Energy (PES)
+                      </Link>
+                      <Link
+                        href="/societies/comsoc"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        Communications Society (COMSOC)
+                      </Link>
+                      <Link
+                        href="/societies/ras"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        Robotics & Automation (RAS)
+                      </Link>
+                      <Link
+                        href="/societies/ias"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        Industry Applications (IAS)
+                      </Link>
+                      <Link
+                        href="/societies/sight"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
+                      >
+                        SIGHT
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             <div className="pt-4 border-t border-black/10">
               <Link
                 href="https://www.ieee.org/membership/join/index.html"
