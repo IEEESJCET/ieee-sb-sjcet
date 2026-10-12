@@ -98,7 +98,7 @@ export default function Footer() {
                 Achievements
               </Link>
               <Link
-                href="/#newsletter"
+                href="/newsletter"
                 className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
               >
                 Newsletter
