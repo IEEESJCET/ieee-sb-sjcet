@@ -7,12 +7,12 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 
 const HERO_IMAGES = [
   {
-    src: "/images/hero-tesseract.jpg",
+    src: "/images/hero-tesseract.webp",
     alt: "TESSERACT 9.0 - IEEE SB SJCET Student Community",
     caption: "TESSERACT 9.0 • IEEE SB SJCET",
   },
   {
-    src: "/images/hero-akcomsocsc.jpg",
+    src: "/images/hero-akcomsocsc.webp",
     alt: "AKCOMSOCSC - All Kerala ComSoc Student Convention",
     caption: "AKCOMSOCSC • IEEE ComSoc Convention",
   },

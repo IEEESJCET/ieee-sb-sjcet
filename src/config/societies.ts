@@ -16,7 +16,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     name: "IEEE Computer Society",
     shortName: "CS",
     chapterName: "CS Chapter",
-    logo: "/logos/IEEE-CS_LogoTM_black.png",
+    logo: "/logos/IEEE-CS_LogoTM_black.webp",
     logoWidth: 340,
     logoHeight: 120,
     about:
@@ -27,7 +27,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     name: "IEEE Women in Engineering",
     shortName: "WIE",
     chapterName: "WIE Chapter",
-    logo: "/logos/WIE.png",
+    logo: "/logos/WIE.webp",
     logoWidth: 280,
     logoHeight: 120,
     about:
@@ -38,7 +38,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     name: "IEEE Power & Energy Society",
     shortName: "PES",
     chapterName: "PES Chapter",
-    logo: "/logos/IEEE-PES.png",
+    logo: "/logos/IEEE-PES.webp",
     logoWidth: 290,
     logoHeight: 120,
     about:
@@ -60,7 +60,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     name: "IEEE Robotics & Automation Society",
     shortName: "RAS",
     chapterName: "RAS Chapter",
-    logo: "/logos/RAS.png",
+    logo: "/logos/RAS.webp",
     logoWidth: 320,
     logoHeight: 120,
     tagline: "The RAS Way!",
@@ -72,7 +72,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     name: "IEEE Industry Applications Society",
     shortName: "IAS",
     chapterName: "IAS Chapter",
-    logo: "/logos/IAS.png",
+    logo: "/logos/IAS.webp",
     logoWidth: 290,
     logoHeight: 120,
     about:
@@ -83,7 +83,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     name: "IEEE SIGHT",
     shortName: "SIGHT",
     chapterName: "SIGHT Chapter",
-    logo: "/logos/ieee-sight-logo.png",
+    logo: "/logos/ieee-sight-logo.webp",
     logoWidth: 310,
     logoHeight: 120,
     about:

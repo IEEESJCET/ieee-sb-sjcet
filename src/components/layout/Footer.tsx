@@ -18,7 +18,7 @@ export default function Footer() {
             <div className="flex items-center gap-3.5">
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center p-2 shadow-md shrink-0">
                 <Image
-                  src="/icons/ieee-black.png"
+                  src="/icons/ieee-black.webp"
                   alt="IEEE Logo"
                   width={60}
                   height={30}

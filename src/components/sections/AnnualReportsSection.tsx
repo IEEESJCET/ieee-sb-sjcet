@@ -1,24 +1,34 @@
 import React from "react";
-import { FileText, Download, Sparkles } from "lucide-react";
+import { FileText, Download, Sparkles, Clock } from "lucide-react";
 
 const REPORTS = [
   {
     year: "2025 - 2026",
     title: "Annual Branch Report",
     size: "43.6 MB",
-    fileUrl: "/reports/annual-report-2025-2026.pdf",
+    fileUrl: "https://drive.google.com/file/d/1wFnvhP3ypEfYqg6wdKZbLwaUQxhFQCKl/view?usp=sharing",
+    available: true,
   },
   {
     year: "2024 - 2025",
     title: "Annual Branch Report",
-    size: "4.2 MB",
-    fileUrl: "/reports/annual-report-2025-2026.pdf",
+    size: null,
+    fileUrl: null,
+    available: false,
   },
   {
     year: "2023 - 2024",
     title: "Annual Branch Report",
-    size: "3.8 MB",
-    fileUrl: "/reports/annual-report-2025-2026.pdf",
+    size: null,
+    fileUrl: null,
+    available: false,
+  },
+  {
+    year: "2022 - 2023",
+    title: "Annual Branch Report",
+    size: null,
+    fileUrl: "https://drive.google.com/file/d/1m2dDWOqYk8C3B2Ozw-F9x9ndnLN1M3D5/view?usp=sharing",
+    available: true,
   },
 ];
 
@@ -55,11 +65,11 @@ export default function AnnualReportsSection() {
           </h3>
 
           <p className="mt-3 sm:mt-4 text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed font-sans max-w-2xl">
-            The annual reports of IEEE SB SJCET provide an overview of the year’s key events, initiatives, achievements, and milestones, reflecting the efforts, contributions, and progress of our Student Branch throughout the year.
+            The annual reports of IEEE SB SJCET provide an overview of the year&apos;s key events, initiatives, achievements, and milestones, reflecting the efforts, contributions, and progress of our Student Branch throughout the year.
           </p>
 
           {/* Report Cards Grid */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-3xl">
             {REPORTS.map((report) => (
               <div
                 key={report.year}
@@ -72,18 +82,25 @@ export default function AnnualReportsSection() {
                   {report.year}
                 </span>
                 <span className="text-white/70 text-xs mt-0.5">
-                  {report.title} ({report.size})
+                  {report.title}{report.size ? ` (${report.size})` : ""}
                 </span>
-                <a
-                  href={report.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                  className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-900 text-xs font-semibold hover:bg-neutral-100 transition-colors shadow-sm cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5 text-sky-700" />
-                  <span>Download PDF</span>
-                </a>
+
+                {report.available && report.fileUrl ? (
+                  <a
+                    href={report.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-900 text-xs font-semibold hover:bg-neutral-100 transition-colors shadow-sm cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5 text-sky-700" />
+                    <span>View Report</span>
+                  </a>
+                ) : (
+                  <div className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 text-white/50 text-xs font-semibold border border-white/15 cursor-not-allowed select-none">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>Coming Soon</span>
+                  </div>
+                )}
               </div>
             ))}
           </div>

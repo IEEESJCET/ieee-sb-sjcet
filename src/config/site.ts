@@ -5,7 +5,7 @@ export const siteConfig = {
         "Discover the event, sessions, schedule, speakers, and registration details.",
     url: "https://ieee.sjcetpalai.ac.in",
     locale: "en_IN",
-    defaultImage: "/images/og-image.jpg",
+    defaultImage: "/images/og-image.webp",
     organization: {
         name: "IEEE Student Branch SJCET",
         url: "https://ieee.sjcetpalai.ac.in",

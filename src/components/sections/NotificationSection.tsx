@@ -45,7 +45,7 @@ export default function NotificationSection() {
               }}
             >
               <Image
-                src="/images/notification-event.jpg"
+                src="/images/notification-event.webp"
                 alt="Synora - IEEE ComSoc Kerala Chapter and IEEE SB SJCET"
                 fill
                 priority
