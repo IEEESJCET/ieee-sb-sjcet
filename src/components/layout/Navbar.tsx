@@ -44,7 +44,7 @@ export default function Navbar() {
         <div className="flex w-[150px] sm:w-[180px] lg:w-[200px] h-[60px] lg:h-[72px] items-center justify-center shrink-0">
           <Link href="/" className="relative w-full h-full flex items-center justify-center">
             <Image
-              src="/icons/ieee-black.png"
+              src="/icons/ieee-black.webp"
               alt="IEEE Logo"
               width={200}
               height={72}

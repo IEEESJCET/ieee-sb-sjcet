@@ -11,37 +11,37 @@ interface LogoItem {
 const LOGOS: LogoItem[] = [
   {
     name: "IEEE Women in Engineering (WIE)",
-    src: "/logos/WIE.png",
+    src: "/logos/WIE.webp",
     width: 220,
     height: 110,
   },
   {
     name: "IEEE Robotics & Automation Society (RAS)",
-    src: "/logos/RAS.png",
+    src: "/logos/RAS.webp",
     width: 280,
     height: 110,
   },
   {
     name: "IEEE Industry Applications Society (IAS)",
-    src: "/logos/IAS.png",
+    src: "/logos/IAS.webp",
     width: 250,
     height: 110,
   },
   {
     name: "IEEE Power & Energy Society (PES)",
-    src: "/logos/IEEE-PES.png",
+    src: "/logos/IEEE-PES.webp",
     width: 240,
     height: 110,
   },
   {
     name: "IEEE SIGHT",
-    src: "/logos/ieee-sight-logo.png",
+    src: "/logos/ieee-sight-logo.webp",
     width: 270,
     height: 110,
   },
   {
     name: "IEEE Computer Society (CS)",
-    src: "/logos/IEEE-CS_LogoTM_black.png",
+    src: "/logos/IEEE-CS_LogoTM_black.webp",
     width: 310,
     height: 110,
   },
