@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
@@ -6,6 +8,13 @@ import NotificationSection from "@/components/sections/NotificationSection";
 import AboutSection from "@/components/sections/AboutSection";
 import WhyJoinSection from "@/components/sections/WhyJoinSection";
 import AnnualReportsSection from "@/components/sections/AnnualReportsSection";
+import { getGalleryItems } from "@/lib/gallery";
+
+async function HeroSectionWithGallery() {
+  await connection();
+  const galleryItems = await getGalleryItems();
+  return <HeroSection galleryItems={galleryItems} />;
+}
 
 export default function Home() {
   return (
@@ -16,7 +25,9 @@ export default function Home() {
       {/* Main Content Area */}
       <main className="flex-1 w-full flex flex-col">
         {/* Hero Section */}
-        <HeroSection />
+        <Suspense fallback={<HeroSection />}>
+          <HeroSectionWithGallery />
+        </Suspense>
 
         {/* Auto-moving Logo Track */}
         <LogoTrack />

@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import type { GalleryItem } from "@/config/gallery";
 
-const HERO_IMAGES = [
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const HERO_IMAGES: HeroSlide[] = [
   {
     src: "/images/hero-tesseract.webp",
     alt: "TESSERACT 9.0 - IEEE SB SJCET Student Community",
@@ -18,11 +25,67 @@ const HERO_IMAGES = [
   },
 ];
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  galleryItems?: GalleryItem[];
+}
+
+export default function HeroSection({ galleryItems = [] }: HeroSectionProps) {
+  const [liveGalleryItems, setLiveGalleryItems] = useState<GalleryItem[]>(galleryItems);
+
+  useEffect(() => {
+    if (galleryItems.length > 0) {
+      setLiveGalleryItems(galleryItems);
+    }
+  }, [galleryItems]);
+
+  useEffect(() => {
+    if (galleryItems.length > 0) return;
+
+    let active = true;
+    fetch("/api/gallery", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.items) && data.items.length > 0) {
+          setLiveGalleryItems(data.items);
+        }
+      })
+      .catch(() => {
+        // Keep server-provided items on transient fetch error
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [galleryItems.length]);
+
+  const slides = useMemo(() => {
+    if (liveGalleryItems.length === 0) {
+      return HERO_IMAGES;
+    }
+
+    return liveGalleryItems.map((item) => ({
+      src: item.image,
+      alt: item.alt,
+      caption: item.title || "IEEE SB SJCET • Gallery",
+    }));
+  }, [liveGalleryItems]);
+
   const [activeImage, setActiveImage] = useState(0);
+  const safeActiveIndex = slides.length > 0 ? activeImage % slides.length : 0;
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+
+    const timer = setTimeout(() => {
+      setActiveImage((prev) => (prev + 1) % slides.length);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [safeActiveIndex, slides.length]);
 
   const swapImage = () => {
-    setActiveImage((prev) => (prev === 0 ? 1 : 0));
+    if (slides.length <= 1) return;
+    setActiveImage((prev) => (prev + 1) % slides.length);
   };
 
   return (
@@ -85,11 +148,11 @@ export default function HeroSection() {
             }}
           >
             {/* Layered Photos with Smooth Crossfade Transition */}
-            {HERO_IMAGES.map((img, idx) => (
+            {slides.map((img, idx) => (
               <div
-                key={img.src}
+                key={`${img.src}-${idx}`}
                 className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                  activeImage === idx
+                  safeActiveIndex === idx
                     ? "opacity-100 z-10 pointer-events-auto"
                     : "opacity-0 z-0 pointer-events-none"
                 }`}
@@ -98,7 +161,9 @@ export default function HeroSection() {
                   src={img.src}
                   alt={img.alt}
                   fill
+                  unoptimized={img.src.startsWith("/gallery/") || img.src.startsWith("/images/gallery/") || img.src.startsWith("/api/")}
                   priority={idx === 0}
+                  loading={idx === 0 ? undefined : "eager"}
                   sizes="(max-width: 768px) 100vw, 780px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -109,15 +174,15 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 z-20 pointer-events-none" />
 
             {/* Bottom-Left: Dynamic Caption Badge */}
-            <div className="absolute bottom-3 left-4 sm:bottom-4 sm:left-5 text-white z-30 pointer-events-none">
-              <span className="font-calsans text-xs sm:text-sm tracking-wide bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-sm">
-                {HERO_IMAGES[activeImage].caption}
+            <div className="absolute bottom-3 left-4 sm:bottom-4 sm:left-5 text-white z-30 pointer-events-none max-w-[60%]">
+              <span className="inline-block truncate max-w-full font-calsans text-xs sm:text-sm tracking-wide bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-sm">
+                {slides[safeActiveIndex].caption}
               </span>
             </div>
 
             {/* Bottom-Right: Interactive Dots */}
-            <div className="absolute bottom-3 right-4 sm:bottom-4 sm:right-5 z-30 flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/20">
-              {HERO_IMAGES.map((_, idx) => (
+            <div className="absolute bottom-3 right-4 sm:bottom-4 sm:right-5 z-30 flex flex-wrap justify-end items-center gap-1.5 max-w-[38%] sm:max-w-[50%] bg-black/50 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/20">
+              {slides.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -127,7 +192,7 @@ export default function HeroSection() {
                   }}
                   aria-label={`Go to image ${idx + 1}`}
                   className={`h-2 rounded-full transition-all ${
-                    activeImage === idx
+                    safeActiveIndex === idx
                       ? "w-5 bg-white"
                       : "w-2 bg-white/50 hover:bg-white/80"
                   }`}
