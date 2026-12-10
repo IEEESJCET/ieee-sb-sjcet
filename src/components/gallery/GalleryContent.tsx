@@ -27,8 +27,8 @@ export default function GalleryContent({ items }: GalleryContentProps) {
   return (
     <section className="w-full max-w-[1360px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-12 pt-6 sm:pt-10 lg:pt-14 pb-16 sm:pb-20 lg:pb-28 flex flex-col items-center">
       {/* Title: Gallery */}
-      <div className="w-full max-w-[1016px] flex items-center justify-center mb-8 sm:mb-12 md:mb-14 lg:mb-16 text-center">
-        <h1 className="font-calsans text-black text-4xl sm:text-6xl md:text-7xl lg:text-[92px] xl:text-[110px] 2xl:text-[120.106px] font-normal leading-none tracking-tight select-none">
+      <div className="w-full max-w-[1016px] flex items-center justify-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 text-center">
+        <h1 className="font-calsans text-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-none tracking-tight select-none">
           Gallery
         </h1>
       </div>

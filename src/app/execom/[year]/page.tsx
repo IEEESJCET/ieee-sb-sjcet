@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { EXECOM_YEARS } from "@/config/execom";
+import { resolveExecomYearImages } from "@/lib/execom";
 import ExecomPageContent from "@/components/execom/ExecomPageContent";
 
 interface PageProps {
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 async function ExecomAsyncContent({ params }: PageProps) {
+  await connection();
   const { year } = await params;
   const execom = EXECOM_YEARS[year];
 
@@ -31,7 +34,9 @@ async function ExecomAsyncContent({ params }: PageProps) {
     notFound();
   }
 
-  return <ExecomPageContent execom={execom} />;
+  const resolvedExecom = await resolveExecomYearImages(execom);
+
+  return <ExecomPageContent execom={resolvedExecom} />;
 }
 
 export default function ExecomYearPage({ params }: PageProps) {

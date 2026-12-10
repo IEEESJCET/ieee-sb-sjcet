@@ -70,25 +70,34 @@ export default function Navbar() {
 
   return (
     <header className="w-full bg-white relative z-50 transition-all border-b border-black/5 h-[70px] lg:h-[88px] shrink-0">
-      <div className="w-full max-w-[1360px] h-full mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
-        {/* IEEE Logo Container: scaled cleanly for desktop */}
-        <div className="flex w-[150px] sm:w-[180px] lg:w-[200px] h-[60px] lg:h-[72px] items-center justify-center shrink-0">
-          <Link href="/" className="relative w-full h-full flex items-center justify-center">
+      <div className="w-full max-w-[1600px] h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
+        {/* IEEE Student Branch Logo Lockup */}
+        <div className="flex items-center shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 lg:gap-3">
             <Image
               src="/icons/ieee-black.webp"
               alt="IEEE Logo"
-              width={200}
-              height={72}
+              width={130}
+              height={44}
               priority
-              className="object-contain w-auto h-[44px] sm:h-[50px] lg:h-[56px] max-w-full"
-              style={{ width: "auto", height: "auto" }}
+              className="object-contain h-7 sm:h-8 lg:h-9 w-auto shrink-0"
+              style={{ width: "auto" }}
             />
+            <div className="h-7 sm:h-8 lg:h-9 w-[1.5px] bg-black/80 shrink-0" aria-hidden="true" />
+            <div className="flex flex-col justify-center leading-none">
+              <span className="font-sans text-[8px] sm:text-[9px] lg:text-[10px] font-medium tracking-[0.2em] text-black/85 uppercase whitespace-nowrap">
+                STUDENT BRANCH
+              </span>
+              <span className="font-sans text-xs sm:text-sm lg:text-[17px] font-bold tracking-wide text-black uppercase mt-0.5 whitespace-nowrap">
+                SJCET PALAI
+              </span>
+            </div>
           </Link>
         </div>
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden xl:flex items-center gap-3.5 2xl:gap-5 justify-center flex-1 px-2 xl:px-4"
+          className="hidden xl:flex items-center gap-2.5 2xl:gap-4 justify-center flex-1 px-2 xl:px-3"
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -106,7 +115,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setOpenDropdown((prev) => (prev === link.name ? null : link.name))}
-                    className={`flex items-center gap-1 font-calsans text-base 2xl:text-lg font-normal leading-normal transition-colors py-1 px-1 whitespace-nowrap cursor-pointer ${
+                    className={`flex items-center gap-1 font-calsans text-[15px] 2xl:text-[17px] font-normal leading-normal transition-colors py-1 px-1 whitespace-nowrap cursor-pointer ${
                       active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
                     }`}
                     aria-expanded={isOpen}
@@ -148,7 +157,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`font-calsans text-base 2xl:text-lg font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${
+                className={`font-calsans text-[15px] 2xl:text-[17px] font-normal leading-normal transition-colors py-2 px-1 whitespace-nowrap ${
                   active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
                 }`}
               >

@@ -11,9 +11,9 @@ export default function Footer() {
     >
       <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 pt-12 sm:pt-14 pb-8 flex flex-col justify-between">
         {/* Top Section */}
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-10">
           {/* Left Column: Logo + Brand + Description */}
-          <div className="w-full lg:max-w-sm xl:max-w-md flex flex-col gap-4 sm:gap-5">
+          <div className="w-full lg:max-w-xs xl:max-w-sm flex flex-col gap-4 sm:gap-5">
             {/* Logo and Brand */}
             <div className="flex items-center gap-3 sm:gap-4">
               <Image
@@ -143,43 +143,39 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Right Column: 2 Navigation Columns */}
-          <div className="w-full lg:w-auto flex flex-row flex-wrap sm:flex-nowrap gap-10 sm:gap-14 lg:gap-16">
-            {/* Column 1 */}
-            <div className="flex flex-col gap-2.5 sm:gap-3.5 min-w-[120px]">
-              <Link
-                href="/"
-                className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
-              >
-                Home
-              </Link>
-              <Link
-                href="/#about"
-                className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
-              >
-                About us
-              </Link>
-              <Link
-                href="/societies/cs"
-                className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
-              >
-                Societies
-              </Link>
-              <Link
-                href="/#execom"
-                className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
-              >
-                Execom
-              </Link>
-              <Link
-                href="/#events"
-                className="text-white/85 hover:text-white transition-colors text-sm sm:text-base font-normal"
-              >
-                Our Events
-              </Link>
+          {/* Right Column: Address/Email + Navigation Column */}
+          <div className="w-full lg:w-auto flex flex-col sm:flex-row items-start gap-10 sm:gap-12 lg:gap-12">
+            {/* Address & Email */}
+            <div className="flex flex-col gap-4 max-w-[260px]">
+              <div>
+                <h3 className="text-base sm:text-lg font-normal text-white tracking-wide mb-2">
+                  Address
+                </h3>
+                <p className="text-white/80 text-sm sm:text-[15px] font-normal leading-relaxed">
+                  St. Joseph&apos;s College of Engineering and Technology, Palai,
+                  <br />
+                  Choondacherry P.O,
+                  <br />
+                  Palai, Kottayam 686 579,
+                  <br />
+                  Kerala, India.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-base sm:text-lg font-normal text-white tracking-wide mb-1.5">
+                  Email
+                </h3>
+                <a
+                  href="mailto:ieee@sjcetpalai.ac.in"
+                  className="text-white/85 hover:text-white transition-colors text-sm sm:text-[15px] font-normal break-all"
+                >
+                  ieee@sjcetpalai.ac.in
+                </a>
+              </div>
             </div>
 
-            {/* Column 2 */}
+            {/* Navigation Links Column */}
             <div className="flex flex-col gap-2.5 sm:gap-3.5 min-w-[120px]">
               <Link
                 href="https://www.ieee.org/membership/join/index.html"

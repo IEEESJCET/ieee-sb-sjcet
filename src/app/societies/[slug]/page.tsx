@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { SOCIETIES } from "@/config/societies";
+import { resolveSocietyExecomImages } from "@/lib/societies";
 import SocietyPageContent from "@/components/society/SocietyPageContent";
 
 export const instant = false;
@@ -26,6 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 async function SocietyAsyncContent({ params }: PageProps) {
+  await connection();
   const { slug } = await params;
   const society = SOCIETIES[slug];
 
@@ -33,7 +36,9 @@ async function SocietyAsyncContent({ params }: PageProps) {
     notFound();
   }
 
-  return <SocietyPageContent society={society} />;
+  const resolvedSociety = await resolveSocietyExecomImages(society);
+
+  return <SocietyPageContent society={resolvedSociety} />;
 }
 
 export default function SocietyPage({ params }: PageProps) {
