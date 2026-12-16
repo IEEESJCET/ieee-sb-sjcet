@@ -23,13 +23,13 @@ export default function GalleryCard({ item, onSelect }: GalleryCardProps) {
             }
           : undefined
       }
-      className="w-full rounded-[16px] min-[400px]:rounded-[20px] sm:rounded-[24px] md:rounded-[28px] lg:rounded-[31.125px] p-2.5 min-[380px]:p-3 sm:p-5 md:p-6 lg:p-7 flex flex-col items-center justify-between shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:scale-[1.01] cursor-pointer"
+      className="w-full rounded-[14px] sm:rounded-[18px] lg:rounded-[20px] p-1.5 sm:p-2 lg:p-2.5 flex flex-col items-center justify-between shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:scale-[1.01] cursor-pointer"
       style={{
         background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
       }}
     >
       {/* Inner Photo Container */}
-      <div className="relative w-full aspect-[4/3] rounded-[14px] min-[400px]:rounded-[16px] sm:rounded-[22px] md:rounded-[26px] bg-white flex items-center justify-center shadow-md overflow-hidden shrink-0">
+      <div className="relative w-full aspect-[4/3] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] bg-white flex items-center justify-center shadow-sm overflow-hidden shrink-0">
         <Image
           src={item.image}
           alt={item.alt || item.title || "IEEE SB SJCET Gallery Photo"}
@@ -42,8 +42,8 @@ export default function GalleryCard({ item, onSelect }: GalleryCardProps) {
 
       {/* Caption Container (shown when image has a descriptive title) */}
       {item.title && (
-        <div className="w-full flex-1 flex items-center justify-center text-center px-1 sm:px-2 pt-2.5 min-[380px]:pt-3 sm:pt-4 md:pt-5 pb-0.5 sm:pb-1 min-h-[38px] sm:min-h-[52px] md:min-h-[60px]">
-          <p className="font-calsans text-white text-xs sm:text-base md:text-lg lg:text-xl font-normal leading-tight sm:leading-snug tracking-tight text-center select-none break-words">
+        <div className="w-full flex-1 flex items-center justify-center text-center px-2 pt-2 pb-1">
+          <p className="font-calsans text-white text-xs sm:text-sm md:text-base font-normal leading-snug tracking-tight text-center select-none break-words">
             {item.title}
           </p>
         </div>
