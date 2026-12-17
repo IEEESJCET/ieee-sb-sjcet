@@ -103,7 +103,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
       {
         name: "Aiswarya S",
         position: "Secretary of WIE",
-        image: "/images/aiswarya-varakappallil.webp",
+        image: "/images/aiswarya--s.webp",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/aiswarya-varakappallil",
         imagePosition: "50% 25%",
       },

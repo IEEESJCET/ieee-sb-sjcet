@@ -48,7 +48,7 @@ const NAV_LINKS: NavLinkItem[] = [
   { name: "Gallery", href: "/gallery", activePrefix: "/gallery" },
   { name: "Achievements", href: "/achievements", activePrefix: "/achievements" },
   { name: "Events", href: "/#events" },
-  { name: "Annual Report", href: "/#annual-reports" },
+  { name: "Annual Report", href: "/annual-reports", activePrefix: "/annual-reports" },
   { name: "Newsletter", href: "/newsletter", activePrefix: "/newsletter" },
   { name: "SBA", href: "/#sba" },
 ];

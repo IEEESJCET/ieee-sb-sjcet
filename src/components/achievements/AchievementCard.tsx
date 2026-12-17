@@ -4,39 +4,63 @@ import type { AchievementItem } from "@/config/achievements";
 
 interface AchievementCardProps {
   achievement: AchievementItem;
+  onSelect?: (achievement: AchievementItem) => void;
 }
 
-export default function AchievementCard({ achievement }: AchievementCardProps) {
+export default function AchievementCard({
+  achievement,
+  onSelect,
+}: AchievementCardProps) {
   return (
     <article
-      className="w-full rounded-[16px] min-[400px]:rounded-[20px] sm:rounded-[24px] md:rounded-[28px] lg:rounded-[31.125px] p-2.5 min-[380px]:p-3 sm:p-5 md:p-6 lg:p-7 xl:p-8 flex flex-col items-center justify-between shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:scale-[1.01]"
+      onClick={() => onSelect?.(achievement)}
+      role={onSelect ? "button" : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onKeyDown={
+        onSelect
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(achievement);
+              }
+            }
+          : undefined
+      }
+      className="w-full rounded-[10px] sm:rounded-[12px] lg:rounded-[14px] p-1.5 sm:p-2 lg:p-2.5 flex flex-col items-center justify-between shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:scale-[1.01] cursor-pointer"
       style={{
         background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
       }}
     >
-      {/* Inner White Container (<photo>) */}
-      <div
-        className="relative w-full aspect-[455.88/483.61] rounded-[14px] min-[400px]:rounded-[16px] sm:rounded-[22px] md:rounded-[28px] lg:rounded-[34.782px] bg-white flex items-center justify-center shadow-md p-2 sm:p-4 overflow-hidden shrink-0"
-      >
+      {/* Inner Poster Container */}
+      <div className="relative w-full aspect-square rounded-[8px] sm:rounded-[10px] lg:rounded-[12px] bg-[#060a1f] flex items-center justify-center shadow-sm overflow-hidden shrink-0">
         {achievement.image ? (
           <Image
             src={achievement.image}
-            alt={achievement.alt || achievement.title || "Achievement photo"}
+            alt={achievement.alt || achievement.title}
             fill
-            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 30vw"
-            className="object-cover"
+            unoptimized
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 360px"
+            className="object-cover object-center"
           />
         ) : (
-          <span className="font-calsans text-black text-xs min-[380px]:text-sm sm:text-xl md:text-2xl lg:text-3xl xl:text-[34px] font-normal tracking-wide select-none">
-            &lt;photo&gt;
-          </span>
+          <div className="w-full h-full bg-white flex flex-col items-center justify-center p-3 text-center">
+            <span className="font-calsans text-black text-xs sm:text-base font-normal leading-snug select-none">
+              {achievement.recipient}
+            </span>
+            <span className="font-sans text-neutral-500 text-[11px] mt-1 select-none">
+              Click for details
+            </span>
+          </div>
         )}
       </div>
 
-      {/* Details Container (<evnt name & details>) */}
-      <div className="w-full flex-1 flex items-center justify-center text-center px-1 sm:px-2 pt-2.5 min-[380px]:pt-3 sm:pt-4 md:pt-5 lg:pt-6 pb-0.5 sm:pb-1 min-h-[38px] sm:min-h-[52px] md:min-h-[64px] lg:min-h-[80px]">
-        <p className="font-calsans text-white text-[11px] min-[380px]:text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl 2xl:text-[28px] font-normal leading-tight sm:leading-snug tracking-tight text-center select-none break-words">
-          {achievement.title || "<evnt name & details>"}
+      {/* Caption Container */}
+      <div className="w-full flex-1 flex flex-col items-center justify-center text-center px-1.5 sm:px-2 pt-2 pb-1 min-h-[44px] sm:min-h-[52px]">
+        <p className="font-calsans text-white text-xs sm:text-sm md:text-[15px] font-normal leading-snug tracking-tight text-center select-none break-words">
+          {achievement.recipient}
+        </p>
+        <p className="font-sans text-sky-200 text-[11px] sm:text-xs leading-snug text-center mt-0.5 line-clamp-2">
+          {achievement.title}
         </p>
       </div>
     </article>
