@@ -22,7 +22,7 @@ export default function AnnualReportsSection() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         {/* First Half: Latest Annual Report */}
         <div
-          className="w-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px] flex flex-col items-center justify-between p-6 sm:p-8 lg:p-10 shadow-xl transition-all"
+          className="w-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px] flex flex-col items-center justify-between p-4 sm:p-8 lg:p-10 shadow-xl transition-all"
           style={{
             border: "3.005px solid #000000",
             background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
@@ -44,7 +44,7 @@ export default function AnnualReportsSection() {
           </div>
 
           {/* Center Content */}
-          <div className="w-full flex flex-col items-center text-center py-6 flex-1 justify-between">
+          <div className="w-full flex flex-col items-center text-center py-4 sm:py-6 flex-1 justify-between">
             <div>
               <h3 className="font-calsans text-white text-2xl sm:text-3xl font-normal leading-tight tracking-tight">
                 Documenting Our Progress!
@@ -92,7 +92,7 @@ export default function AnnualReportsSection() {
 
         {/* Second Half: Latest Newsletter */}
         <div
-          className="w-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px] flex flex-col items-center justify-between p-6 sm:p-8 lg:p-10 shadow-xl transition-all"
+          className="w-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px] flex flex-col items-center justify-between p-4 sm:p-8 lg:p-10 shadow-xl transition-all"
           style={{
             border: "3.005px solid #000000",
             background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
@@ -114,7 +114,7 @@ export default function AnnualReportsSection() {
           </div>
 
           {/* Center Content */}
-          <div className="w-full flex flex-col items-center text-center py-6 flex-1 justify-between">
+          <div className="w-full flex flex-col items-center text-center py-4 sm:py-6 flex-1 justify-between">
             <div>
               <h3 className="font-calsans text-white text-2xl sm:text-3xl font-normal leading-tight tracking-tight">
                 Stories &amp; Highlights!

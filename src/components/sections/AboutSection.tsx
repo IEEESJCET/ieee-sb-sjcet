@@ -20,7 +20,7 @@ export default function AboutSection() {
 
       {/* Outer Gradient Container */}
       <div
-        className="w-full min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-8 lg:p-12 gap-8 lg:gap-12 shadow-md transition-all"
+        className="w-full min-h-[340px] sm:min-h-[440px] lg:min-h-[480px] rounded-[22px] sm:rounded-[32px] lg:rounded-[40px] flex flex-col lg:flex-row items-center justify-between p-4 sm:p-8 lg:p-12 gap-6 sm:gap-8 lg:gap-12 shadow-md transition-all"
         style={{
           border: "3.307px solid #000000",
           background: "linear-gradient(105deg, #0066AF 0.98%, #002B49 100%)",
@@ -28,7 +28,7 @@ export default function AboutSection() {
       >
         {/* Left Item: YouTube Embed Card */}
         <div
-          className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] aspect-video rounded-[16px] sm:rounded-[20px] lg:rounded-[22px] bg-black relative overflow-hidden shadow-lg shrink-0 group"
+          className="w-full max-w-full sm:max-w-[440px] lg:max-w-[460px] aspect-video rounded-[14px] sm:rounded-[20px] lg:rounded-[22px] bg-black relative overflow-hidden shadow-lg shrink-0 group"
           style={{ border: "2.48px solid #FFFFFF" }}
         >
           {playing ? (
@@ -90,29 +90,29 @@ export default function AboutSection() {
           </p>
 
           {/* Stats */}
-          <div className="mt-6 pt-5 border-t border-white/15 w-full grid grid-cols-3 gap-3 text-center">
-            <div className="flex flex-col items-center">
-              <div className="flex items-center gap-1 text-sky-300 mb-1">
-                <Users className="w-4 h-4" />
-                <span className="font-calsans text-lg sm:text-xl text-white">500+</span>
+          <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-white/15 w-full grid grid-cols-3 gap-1.5 sm:gap-3 text-center">
+            <div className="flex flex-col items-center px-1">
+              <div className="flex items-center gap-1 text-sky-300 mb-0.5 sm:mb-1">
+                <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="font-calsans text-base sm:text-xl text-white">500+</span>
               </div>
-              <span className="text-white/80 text-xs sm:text-sm">Members</span>
+              <span className="text-white/80 text-[11px] sm:text-sm leading-tight">Members</span>
             </div>
 
-            <div className="flex flex-col items-center border-x border-white/15">
-              <div className="flex items-center gap-1 text-sky-300 mb-1">
-                <Rocket className="w-4 h-4" />
-                <span className="font-calsans text-lg sm:text-xl text-white">7+</span>
+            <div className="flex flex-col items-center border-x border-white/15 px-1">
+              <div className="flex items-center gap-1 text-sky-300 mb-0.5 sm:mb-1">
+                <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="font-calsans text-base sm:text-xl text-white">7+</span>
               </div>
-              <span className="text-white/80 text-xs sm:text-sm">Societies</span>
+              <span className="text-white/80 text-[11px] sm:text-sm leading-tight">Societies</span>
             </div>
 
-            <div className="flex flex-col items-center">
-              <div className="flex items-center gap-1 text-sky-300 mb-1">
-                <Award className="w-4 h-4" />
-                <span className="font-calsans text-lg sm:text-xl text-white">50+</span>
+            <div className="flex flex-col items-center px-1">
+              <div className="flex items-center gap-1 text-sky-300 mb-0.5 sm:mb-1">
+                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="font-calsans text-base sm:text-xl text-white">50+</span>
               </div>
-              <span className="text-white/80 text-xs sm:text-sm">Events / Year</span>
+              <span className="text-white/80 text-[11px] sm:text-sm leading-tight">Events / Year</span>
             </div>
           </div>
         </div>

@@ -25,7 +25,7 @@ export default function GalleryContent({ items }: GalleryContentProps) {
   }, [selectedItem]);
 
   return (
-    <section className="w-full max-w-[1360px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-12 pt-6 sm:pt-10 lg:pt-14 pb-16 sm:pb-20 lg:pb-28 flex flex-col items-center">
+    <section className="w-full max-w-[1360px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-12 pt-6 sm:pt-10 lg:pt-14 pb-12 sm:pb-20 lg:pb-28 flex flex-col items-center">
       {/* Title: Gallery */}
       <div className="w-full max-w-[1016px] flex items-center justify-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 text-center">
         <h1 className="font-calsans text-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-none tracking-tight select-none">
@@ -51,26 +51,26 @@ export default function GalleryContent({ items }: GalleryContentProps) {
       {/* Lightbox Modal */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
           onClick={() => setSelectedItem(null)}
           role="dialog"
           aria-modal="true"
           aria-label={selectedItem.title || "Gallery image preview"}
         >
           <div
-            className="relative w-full max-w-5xl rounded-2xl sm:rounded-3xl overflow-hidden bg-black border border-white/20 shadow-2xl"
+            className="relative w-full max-w-5xl max-h-[90dvh] flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden bg-black border border-white/20 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
               aria-label="Close image preview"
-              className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3 right-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/75 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative w-full aspect-[4/3] bg-black">
+            <div className="relative w-full aspect-[4/3] max-h-[70dvh] bg-black shrink-0">
               <Image
                 src={selectedItem.image}
                 alt={selectedItem.alt || selectedItem.title || "IEEE SB SJCET Gallery Photo"}
@@ -82,8 +82,8 @@ export default function GalleryContent({ items }: GalleryContentProps) {
             </div>
 
             {selectedItem.title && (
-              <div className="px-5 py-4 bg-gradient-to-r from-black to-[#002B49] text-white text-center">
-                <p className="font-calsans text-base sm:text-xl font-normal">
+              <div className="px-4 py-3 sm:px-5 sm:py-4 bg-gradient-to-r from-black to-[#002B49] text-white text-center overflow-y-auto">
+                <p className="font-calsans text-sm sm:text-xl font-normal">
                   {selectedItem.title}
                 </p>
               </div>

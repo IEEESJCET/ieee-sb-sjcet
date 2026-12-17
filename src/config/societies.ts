@@ -1,3 +1,15 @@
+export const SOCIETY_SLUGS = [
+  "cs",
+  "wie",
+  "pes",
+  "comsoc",
+  "ras",
+  "ias",
+  "sight",
+] as const;
+
+export type SocietySlug = (typeof SOCIETY_SLUGS)[number];
+
 export interface SocietyExecomMember {
   name: string;
   position: string;
@@ -7,7 +19,7 @@ export interface SocietyExecomMember {
 }
 
 export interface SocietyConfig {
-  slug: string;
+  slug: SocietySlug;
   name: string;
   shortName: string;
   chapterName: string;
@@ -19,7 +31,7 @@ export interface SocietyConfig {
   execom?: SocietyExecomMember[];
 }
 
-export const SOCIETIES: Record<string, SocietyConfig> = {
+export const SOCIETIES: Record<SocietySlug, SocietyConfig> = {
   cs: {
     slug: "cs",
     name: "IEEE Computer Society",
@@ -316,3 +328,18 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     ],
   },
 };
+
+export function isSocietySlug(value: string): value is SocietySlug {
+  return (SOCIETY_SLUGS as readonly string[]).includes(value);
+}
+
+export function getSocietyBySlug(slug: string): SocietyConfig | undefined {
+  return isSocietySlug(slug) ? SOCIETIES[slug] : undefined;
+}
+
+export function getSocietiesBySlugs(slugs?: SocietySlug[]): SocietyConfig[] {
+  if (!slugs || slugs.length === 0) return [];
+  return slugs
+    .map((slug) => SOCIETIES[slug])
+    .filter((society): society is SocietyConfig => Boolean(society));
+}

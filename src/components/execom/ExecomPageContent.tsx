@@ -13,7 +13,13 @@ interface ExecomPageContentProps {
   execom: ExecomYearConfig;
 }
 
-function ExecomMemberCard({ member }: { member: ExecomMember }) {
+function ExecomMemberCard({
+  member,
+  isSingle = false,
+}: {
+  member: ExecomMember;
+  isSingle?: boolean;
+}) {
   const cardVisual = (
     <>
       {member.image ? (
@@ -43,8 +49,12 @@ function ExecomMemberCard({ member }: { member: ExecomMember }) {
     </>
   );
 
+  const cardWidthClass = isSingle
+    ? "w-full max-w-[220px]"
+    : "w-[calc(50%-0.375rem)] max-w-[210px] sm:w-[calc(50%-0.65rem)] sm:max-w-[240px] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1.05rem)] lg:max-w-[245px]";
+
   return (
-    <div className="flex flex-col items-center w-full max-w-[220px] sm:w-[calc(50%-0.65rem)] sm:max-w-[240px] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1.05rem)] lg:max-w-[245px]">
+    <div className={`flex flex-col items-center min-w-0 ${cardWidthClass}`}>
       {member.profileUrl ? (
         <a
           href={member.profileUrl}
@@ -61,10 +71,10 @@ function ExecomMemberCard({ member }: { member: ExecomMember }) {
         </div>
       )}
 
-      <span className="font-calsans text-white text-sm sm:text-base lg:text-lg font-normal tracking-wide text-center mt-2.5 leading-snug">
+      <span className="w-full font-calsans text-white text-xs sm:text-base lg:text-lg font-normal tracking-wide text-center mt-2 sm:mt-2.5 leading-snug break-words px-0.5">
         {member.name}
       </span>
-      <span className="font-sans text-sky-200 text-[11px] sm:text-xs text-center mt-0.5 leading-snug max-w-[220px]">
+      <span className="w-full font-sans text-sky-200 text-[11px] sm:text-xs text-center mt-0.5 leading-snug max-w-[220px] break-words px-0.5">
         {member.role}
       </span>
     </div>
@@ -81,14 +91,14 @@ function ExecomSectionContainer({
   return (
     <section className="w-full flex justify-center">
       <div
-        className="w-full rounded-[22px] sm:rounded-[28px] p-4 sm:p-6 lg:p-7 xl:p-8 flex flex-col items-center shadow-xl"
+        className="w-full rounded-[20px] sm:rounded-[28px] p-3.5 sm:p-6 lg:p-7 xl:p-8 flex flex-col items-center shadow-xl"
         style={{
           background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
         }}
       >
         {/* Section Header Pill */}
         <div
-          className="w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[460px] min-h-[48px] sm:min-h-[60px] lg:min-h-[68px] rounded-[16px] sm:rounded-[20px] lg:rounded-[24px] flex items-center justify-center px-5 py-2.5 shadow-md shrink-0"
+          className="w-full max-w-[280px] sm:max-w-[400px] lg:max-w-[460px] min-h-[46px] sm:min-h-[60px] lg:min-h-[68px] rounded-[14px] sm:rounded-[20px] lg:rounded-[24px] flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 shadow-md shrink-0"
           style={{
             background: "linear-gradient(0deg, #0066AF -31%, #010102 100%)",
           }}
@@ -99,11 +109,12 @@ function ExecomSectionContainer({
         </div>
 
         {/* Centered Members Grid */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-5 w-full mt-6 sm:mt-7 lg:mt-8">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-5 w-full mt-5 sm:mt-7 lg:mt-8">
           {members.map((member) => (
             <ExecomMemberCard
               key={`${member.id}-${member.name}-${member.role}`}
               member={member}
+              isSingle={members.length === 1}
             />
           ))}
         </div>

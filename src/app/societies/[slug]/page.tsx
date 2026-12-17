@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { Metadata } from "next";
-import { SOCIETIES } from "@/config/societies";
+import { getSocietyBySlug, SOCIETIES } from "@/config/societies";
+import { getSocietyEvents } from "@/lib/events";
 import { resolveSocietyExecomImages } from "@/lib/societies";
 import SocietyPageContent from "@/components/society/SocietyPageContent";
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const society = SOCIETIES[slug];
+  const society = getSocietyBySlug(slug);
   if (!society) return {};
 
   return {
@@ -30,15 +31,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 async function SocietyAsyncContent({ params }: PageProps) {
   await connection();
   const { slug } = await params;
-  const society = SOCIETIES[slug];
+  const society = getSocietyBySlug(slug);
 
   if (!society) {
     notFound();
   }
 
-  const resolvedSociety = await resolveSocietyExecomImages(society);
+  const [resolvedSociety, societyEvents] = await Promise.all([
+    resolveSocietyExecomImages(society),
+    getSocietyEvents(society.slug),
+  ]);
 
-  return <SocietyPageContent society={resolvedSociety} />;
+  return <SocietyPageContent society={resolvedSociety} events={societyEvents} />;
 }
 
 export default function SocietyPage({ params }: PageProps) {

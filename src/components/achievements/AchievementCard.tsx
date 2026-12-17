@@ -26,7 +26,7 @@ export default function AchievementCard({
             }
           : undefined
       }
-      className="w-full rounded-[10px] sm:rounded-[12px] lg:rounded-[14px] p-1.5 sm:p-2 lg:p-2.5 flex flex-col items-center justify-between shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:scale-[1.01] cursor-pointer"
+      className="w-full min-w-0 rounded-[10px] sm:rounded-[12px] lg:rounded-[14px] p-1.5 sm:p-2 lg:p-2.5 flex flex-col items-center justify-between shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:scale-[1.01] cursor-pointer"
       style={{
         background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
       }}
@@ -55,11 +55,11 @@ export default function AchievementCard({
       </div>
 
       {/* Caption Container */}
-      <div className="w-full flex-1 flex flex-col items-center justify-center text-center px-1.5 sm:px-2 pt-2 pb-1 min-h-[44px] sm:min-h-[52px]">
-        <p className="font-calsans text-white text-xs sm:text-sm md:text-[15px] font-normal leading-snug tracking-tight text-center select-none break-words">
+      <div className="w-full min-w-0 flex-1 flex flex-col items-center justify-center text-center px-1 sm:px-2 pt-2 pb-1 min-h-[44px] sm:min-h-[52px]">
+        <p className="w-full font-calsans text-white text-xs sm:text-sm md:text-[15px] font-normal leading-snug tracking-tight text-center select-none break-words">
           {achievement.recipient}
         </p>
-        <p className="font-sans text-sky-200 text-[11px] sm:text-xs leading-snug text-center mt-0.5 line-clamp-2">
+        <p className="w-full font-sans text-sky-200 text-[11px] sm:text-xs leading-snug text-center mt-0.5 line-clamp-2 break-words">
           {achievement.title}
         </p>
       </div>
