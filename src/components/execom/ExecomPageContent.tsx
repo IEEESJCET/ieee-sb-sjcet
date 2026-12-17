@@ -23,15 +23,28 @@ function ExecomMemberCard({
   const cardVisual = (
     <>
       {member.image ? (
-        <Image
-          src={member.image}
-          alt={`${member.name} — ${member.role}`}
-          fill
-          unoptimized
-          sizes="(max-width: 640px) 220px, 250px"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          style={{ objectPosition: member.imagePosition || "50% 25%" }}
-        />
+        <div
+          className="absolute inset-0"
+          style={
+            member.imageScale
+              ? {
+                  transform: `scale(${member.imageScale})`,
+                  transformOrigin:
+                    member.imageOrigin || member.imagePosition || "50% 25%",
+                }
+              : undefined
+          }
+        >
+          <Image
+            src={member.image}
+            alt={`${member.name} — ${member.role}`}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 220px, 250px"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            style={{ objectPosition: member.imagePosition || "50% 25%" }}
+          />
+        </div>
       ) : (
         <span className="font-calsans text-black text-xl sm:text-2xl font-normal tracking-wide select-none">
           &lt;photo&gt;

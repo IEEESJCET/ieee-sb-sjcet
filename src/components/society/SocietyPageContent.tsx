@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SocietyEventsSection from "@/components/society/SocietyEventsSection";
@@ -34,7 +34,7 @@ export default function SocietyPageContent({
         {/* SECTION 1: About Our Chapter */}
         <section className="w-full max-w-[1440px] flex flex-col items-center">
           {/* Heading: About Our Chapter */}
-          <h1 className="font-calsans text-black text-3xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-normal leading-tight text-center mb-6 sm:mb-8 lg:mb-10 select-none">
+          <h1 className="font-calsans text-black text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-normal leading-tight text-center mb-4 sm:mb-6 lg:mb-8 select-none">
             About Our Chapter
           </h1>
 
@@ -65,6 +65,19 @@ export default function SocietyPageContent({
                   <p className="font-sans text-neutral-700 text-sm sm:text-base lg:text-lg leading-relaxed">
                     {society.about}
                   </p>
+                  {society.learnMoreUrl && (
+                    <div className="pt-1.5 flex justify-center md:justify-start">
+                      <a
+                        href={society.learnMoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0066AF] text-white px-3.5 py-1.5 font-sans text-xs sm:text-sm font-semibold hover:bg-[#004f8a] transition-colors shadow-sm"
+                      >
+                        <span>Learn More</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <span className="font-calsans text-black text-3xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-normal leading-none tracking-wide select-none">
@@ -80,12 +93,12 @@ export default function SocietyPageContent({
           <div className="w-full flex flex-col items-center">
             {/* Top Badge: e.g. "CS Chapter" */}
             <div
-              className="w-full max-w-[300px] sm:max-w-[400px] lg:max-w-[480px] h-[58px] sm:h-[74px] lg:h-[88px] rounded-[18px] sm:rounded-[24px] lg:rounded-[28px] flex items-center justify-center px-6 shadow-md shrink-0"
+              className="w-fit min-w-[200px] sm:min-w-[240px] max-w-full h-[44px] sm:h-[50px] lg:h-[56px] rounded-[14px] sm:rounded-[16px] lg:rounded-[18px] flex items-center justify-center px-6 sm:px-8 shadow-md shrink-0"
               style={{
                 background: "linear-gradient(0deg, #0066AF -31%, #010102 100%)",
               }}
             >
-              <h2 className="font-calsans text-white text-xl sm:text-3xl lg:text-[36px] font-normal leading-none tracking-wide text-center select-none">
+              <h2 className="font-calsans text-white text-lg sm:text-xl lg:text-2xl font-normal leading-none tracking-wide text-center select-none whitespace-nowrap">
                 {society.chapterName}
               </h2>
             </div>
@@ -107,15 +120,30 @@ export default function SocietyPageContent({
                       className="relative w-full aspect-[478.7/507.8] rounded-[20px] sm:rounded-[24px] lg:rounded-[28px] bg-white flex items-center justify-center overflow-hidden transition-transform hover:scale-[1.02] group block shadow-md border border-black/10"
                     >
                       {member.image ? (
-                        <Image
-                          src={member.image}
-                          alt={`${member.name} — ${member.position}`}
-                          fill
-                          unoptimized
-                          sizes="(max-width: 640px) 260px, 300px"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          style={{ objectPosition: member.imagePosition || "50% 25%" }}
-                        />
+                        <div
+                          className="absolute inset-0"
+                          style={
+                            member.imageScale
+                              ? {
+                                  transform: `scale(${member.imageScale})`,
+                                  transformOrigin:
+                                    member.imageOrigin ||
+                                    member.imagePosition ||
+                                    "50% 25%",
+                                }
+                              : undefined
+                          }
+                        >
+                          <Image
+                            src={member.image}
+                            alt={`${member.name} — ${member.position}`}
+                            fill
+                            unoptimized
+                            sizes="(max-width: 640px) 260px, 300px"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            style={{ objectPosition: member.imagePosition || "50% 25%" }}
+                          />
+                        </div>
                       ) : (
                         <span className="font-calsans text-black text-2xl sm:text-3xl font-normal tracking-wide select-none">
                           &lt;photo&gt;

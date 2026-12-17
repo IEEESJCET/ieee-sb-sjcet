@@ -102,7 +102,7 @@ export default function AboutSection() {
             <div className="flex flex-col items-center border-x border-white/15 px-1">
               <div className="flex items-center gap-1 text-sky-300 mb-0.5 sm:mb-1">
                 <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="font-calsans text-base sm:text-xl text-white">7+</span>
+                <span className="font-calsans text-base sm:text-xl text-white">7</span>
               </div>
               <span className="text-white/80 text-[11px] sm:text-sm leading-tight">Societies</span>
             </div>

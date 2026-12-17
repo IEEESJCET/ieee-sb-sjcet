@@ -29,10 +29,14 @@ export default function AchievementsContent({
   return (
     <section className="w-full max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-14 pb-12 sm:pb-20 lg:pb-28 flex flex-col items-center">
       {/* Title: Achievements */}
-      <div className="w-full max-w-[1016px] flex items-center justify-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 text-center">
+      <div className="w-full max-w-[1016px] flex flex-col items-center justify-center mb-6 sm:mb-8 md:mb-10 lg:mb-12 text-center">
         <h1 className="font-calsans text-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-none tracking-tight select-none">
           Achievements
         </h1>
+        <p className="mt-3 sm:mt-4 text-neutral-700 text-sm sm:text-base lg:text-lg font-sans max-w-2xl">
+          Celebrating the remarkable achievements, awards, leadership
+          selections, and milestones of IEEE Student Branch SJCET Palai.
+        </p>
       </div>
 
       {/* Grid: 2 per row on mobile, 3 on tablet, 4 on desktop */}

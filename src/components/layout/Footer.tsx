@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -9,11 +8,11 @@ export default function Footer() {
         background: "linear-gradient(180deg, #000000 0%, #001f3f 50%, #0066AF 100%)",
       }}
     >
-      <div className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 sm:pt-7 pb-4 sm:pb-5 flex flex-col justify-between">
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 sm:pt-7 pb-4 sm:pb-5 flex flex-col justify-between">
         {/* Top Section */}
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-5 xl:gap-8">
           {/* Left Column: Logo + Brand + Description */}
-          <div className="w-full lg:max-w-xs xl:max-w-sm flex flex-col gap-2.5 sm:gap-3">
+          <div className="w-full lg:max-w-[250px] xl:max-w-[340px] flex flex-col gap-2.5 sm:gap-3">
             {/* Logo and Brand */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               <Image
@@ -91,7 +90,7 @@ export default function Footer() {
           </div>
 
           {/* Middle Column: Quick Links */}
-          <div className="w-full lg:w-auto flex flex-col">
+          <div className="w-full lg:w-auto shrink-0 flex flex-col">
             <h3 className="text-sm sm:text-base font-normal text-white tracking-wide mb-2">
               Quick Links
             </h3>
@@ -143,74 +142,50 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Right Column: Address/Email + Navigation Column */}
-          <div className="w-full lg:w-auto flex flex-col sm:flex-row items-start gap-6 sm:gap-8 lg:gap-10">
-            {/* Address & Email */}
-            <div className="flex flex-col gap-2.5 max-w-[260px]">
-              <div>
-                <h3 className="text-sm sm:text-base font-normal text-white tracking-wide mb-1">
-                  Address
-                </h3>
-                <p className="text-white/80 text-xs sm:text-[13px] font-normal leading-snug">
-                  St. Joseph&apos;s College of Engineering and Technology, Palai,
-                  <br />
-                  Choondacherry P.O,
-                  <br />
-                  Palai, Kottayam 686 579,
-                  <br />
-                  Kerala, India.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-sm sm:text-base font-normal text-white tracking-wide mb-0.5">
-                  Email
-                </h3>
-                <a
-                  href="mailto:ieee@sjcetpalai.ac.in"
-                  className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal break-all"
-                >
-                  ieee@sjcetpalai.ac.in
-                </a>
-              </div>
+          {/* Third Column: Address & Email */}
+          <div className="w-full lg:w-auto flex flex-col gap-2.5 max-w-[245px] xl:max-w-[260px]">
+            <div>
+              <h3 className="text-sm sm:text-base font-normal text-white tracking-wide mb-1">
+                Address
+              </h3>
+              <p className="text-white/80 text-xs sm:text-[13px] font-normal leading-snug">
+                St. Joseph&apos;s College of Engineering and Technology, Palai,
+                <br />
+                Choondacherry P.O,
+                <br />
+                Palai, Kottayam 686 579,
+                <br />
+                Kerala, India.
+              </p>
             </div>
 
-            {/* Navigation Links Column */}
-            <div className="flex flex-wrap sm:flex-col gap-x-5 gap-y-1.5 sm:gap-2 min-w-[110px]">
-              <Link
-                href="https://www.ieee.org/membership/join/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal"
+            <div>
+              <h3 className="text-sm sm:text-base font-normal text-white tracking-wide mb-0.5">
+                Email
+              </h3>
+              <a
+                href="mailto:ieee@sjcetpalai.ac.in"
+                className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal break-all"
               >
-                Join IEEE
-              </Link>
-              <Link
-                href="/achievements"
-                className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal"
-              >
-                Achievements
-              </Link>
-              <Link
-                href="/newsletter"
-                className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal"
-              >
-                Newsletter
-              </Link>
-              <Link
-                href="/#sba"
-                className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal"
-              >
-                SBA
-              </Link>
-              <Link
-                href="https://www.ieee.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/85 hover:text-white transition-colors text-xs sm:text-[13px] font-normal"
-              >
-                IEEE Website
-              </Link>
+                ieee@sjcetpalai.ac.in
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Small Location Map */}
+          <div className="w-full max-w-[260px] lg:w-[195px] xl:w-[230px] shrink-0 flex flex-col">
+            <h3 className="text-sm sm:text-base font-normal text-white tracking-wide mb-2">
+              Location
+            </h3>
+            <div className="w-full h-[145px] sm:h-[148px] rounded-xl overflow-hidden border border-white/15 bg-white/5 shadow-md">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15729.849344852022!2d76.726095!3d9.726847!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07cc024cb7c83f%3A0xc8944aaebb3ba492!2sSt.%20Joseph's%20College%20of%20Engineering%20and%20Technology%2C%20Palai%20(Autonomous)!5e0!3m2!1sen!2sin!4v1797534281819!5m2!1sen!2sin"
+                title="Location map of St. Joseph's College of Engineering and Technology, Palai"
+                className="w-full h-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
           </div>
         </div>
@@ -221,7 +196,7 @@ export default function Footer() {
         {/* Bottom Credits Line matching reference */}
         <div className="w-full text-center">
           <p className="text-white/70 text-[11px] sm:text-xs font-normal tracking-wider">
-            IEEE SB 2026 SJCET - TECH TEAM
+            IEEE SB SJCET 2026- TECH TEAM
           </p>
         </div>
       </div>
