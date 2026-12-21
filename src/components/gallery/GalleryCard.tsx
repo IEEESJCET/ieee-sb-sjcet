@@ -23,7 +23,7 @@ export default function GalleryCard({ item, onSelect }: GalleryCardProps) {
             }
           : undefined
       }
-      className="w-full rounded-[14px] sm:rounded-[18px] lg:rounded-[20px] p-1.5 sm:p-2 lg:p-2.5 flex flex-col items-center justify-between shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:scale-[1.01] cursor-pointer"
+      className="w-full min-w-0 rounded-[14px] sm:rounded-[18px] lg:rounded-[20px] p-1.5 sm:p-2 lg:p-2.5 flex flex-col items-center justify-between shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:scale-[1.01] cursor-pointer"
       style={{
         background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
       }}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -47,7 +47,7 @@ const NAV_LINKS: NavLinkItem[] = [
   },
   { name: "Gallery", href: "/gallery", activePrefix: "/gallery" },
   { name: "Achievements", href: "/achievements", activePrefix: "/achievements" },
-  { name: "Events", href: "/#events" },
+  { name: "Events", href: "/events", activePrefix: "/events" },
   { name: "Annual Report", href: "/annual-reports", activePrefix: "/annual-reports" },
   { name: "Newsletter", href: "/newsletter", activePrefix: "/newsletter" },
   { name: "SBA", href: "/#sba" },
@@ -56,7 +56,19 @@ const NAV_LINKS: NavLinkItem[] = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const isLinkActive = (link: NavLinkItem) => {
     if (link.href === "/") {
@@ -70,25 +82,29 @@ export default function Navbar() {
 
   return (
     <header className="w-full bg-white relative z-50 transition-all border-b border-black/5 h-[70px] lg:h-[88px] shrink-0">
-      <div className="w-full max-w-[1600px] h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
+      <div className="w-full max-w-[1600px] h-full mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         {/* IEEE Student Branch Logo Lockup */}
-        <div className="flex items-center shrink-0">
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 lg:gap-3">
+        <div className="flex items-center shrink-0 min-w-0">
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3"
+          >
             <Image
               src="/icons/ieee-black.webp"
               alt="IEEE Logo"
               width={130}
               height={44}
               priority
-              className="object-contain h-7 sm:h-8 lg:h-9 w-auto shrink-0"
+              className="object-contain h-6 sm:h-8 lg:h-9 w-auto shrink-0"
               style={{ width: "auto" }}
             />
-            <div className="h-7 sm:h-8 lg:h-9 w-[1.5px] bg-black/80 shrink-0" aria-hidden="true" />
+            <div className="h-6 sm:h-8 lg:h-9 w-[1.5px] bg-black/80 shrink-0" aria-hidden="true" />
             <div className="flex flex-col justify-center leading-none">
-              <span className="font-sans text-[8px] sm:text-[9px] lg:text-[10px] font-medium tracking-[0.2em] text-black/85 uppercase whitespace-nowrap">
+              <span className="font-sans text-[8px] sm:text-[9px] lg:text-[10px] font-medium tracking-[0.16em] sm:tracking-[0.2em] text-black/85 uppercase whitespace-nowrap">
                 STUDENT BRANCH
               </span>
-              <span className="font-sans text-xs sm:text-sm lg:text-[17px] font-bold tracking-wide text-black uppercase mt-0.5 whitespace-nowrap">
+              <span className="font-sans text-[11px] sm:text-sm lg:text-[17px] font-bold tracking-wide text-black uppercase mt-0.5 whitespace-nowrap">
                 SJCET PALAI
               </span>
             </div>
@@ -180,7 +196,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu trigger */}
-        <div className="flex xl:hidden items-center gap-3">
+        <div className="flex xl:hidden items-center gap-2 sm:gap-3 shrink-0">
           <Link
             href="https://www.ieee.org/membership/join/index.html"
             target="_blank"
@@ -191,56 +207,82 @@ export default function Navbar() {
           </Link>
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 text-black hover:text-[#0066AF] rounded-lg transition-colors"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="p-2 text-black hover:text-[#0066AF] rounded-lg transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+            {mobileMenuOpen ? <X className="w-6 h-6 sm:w-7 sm:h-7" /> : <Menu className="w-6 h-6 sm:w-7 sm:h-7" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-black/10 px-6 py-6 transition-all duration-300">
-          <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
+        <div className="xl:hidden absolute top-full left-0 right-0 z-50 bg-white border-b border-black/15 shadow-2xl max-h-[calc(100dvh-70px)] overflow-y-auto px-5 sm:px-6 py-4">
+          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link);
+              if (link.dropdown) {
+                const isExpanded = mobileAccordion === link.name;
+                return (
+                  <div key={link.name} className="border-b border-black/5 last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileAccordion((prev) => (prev === link.name ? null : link.name))
+                      }
+                      aria-expanded={isExpanded}
+                      className={`w-full flex items-center justify-between font-calsans text-lg sm:text-xl py-2.5 cursor-pointer ${
+                        active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isExpanded && (
+                      <div className="pl-4 pb-3 flex flex-col gap-1.5 border-l-2 border-[#0066AF]/25 ml-2">
+                        {link.dropdown.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="font-calsans text-base text-black/80 hover:text-[#0066AF] py-1"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
-                <div key={link.name}>
+                <div key={link.name} className="border-b border-black/5 last:border-b-0">
                   <Link
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block font-calsans text-2xl py-2 ${
+                    className={`block font-calsans text-lg sm:text-xl py-2.5 ${
                       active ? "text-[#0066AF]" : "text-black hover:text-[#0066AF]"
                     }`}
                   >
                     {link.name}
                   </Link>
-                  {link.dropdown && (
-                    <div className="pl-4 pt-1 pb-2 flex flex-col gap-2 border-l-2 border-[#0066AF]/20 ml-2">
-                      {link.dropdown.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="font-calsans text-lg text-black/80 hover:text-[#0066AF]"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </div>
               );
             })}
-            <div className="pt-4 border-t border-black/10">
+            <div className="pt-3 pb-2">
               <Link
                 href="https://www.ieee.org/membership/join/index.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center border-[2px] border-black rounded-full py-3 font-calsans text-xl text-black hover:bg-black hover:text-white transition-all text-center"
+                className="w-full inline-flex items-center justify-center border-[1.5px] border-black rounded-full py-2.5 font-calsans text-lg text-black hover:bg-black hover:text-white transition-all text-center"
               >
                 Join IEEE
               </Link>

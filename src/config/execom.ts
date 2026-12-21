@@ -4,6 +4,8 @@ export interface ExecomMember {
   role: string;
   image?: string;
   imagePosition?: string;
+  imageScale?: number;
+  imageOrigin?: string;
   profileUrl?: string;
 }
 
@@ -227,7 +229,9 @@ const EXECOM_2026_SECTIONS: ExecomSection[] = [
         name: "Janet Jojo",
         role: "Secretary",
         image: "/images/janet-jojo.webp",
-        imagePosition: "50% 42%",
+        imagePosition: "50% 43%",
+        imageScale: 2.8,
+        imageOrigin: "51% 42%",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/janet-jojo",
       },
     ],
@@ -371,7 +375,9 @@ const EXECOM_2026_SECTIONS: ExecomSection[] = [
         name: "Joshna Jojo",
         role: "Vice Chair",
         image: "/images/joshna-jojo.webp",
-        imagePosition: "50% 72%",
+        imagePosition: "50% 100%",
+        imageScale: 1.9,
+        imageOrigin: "42.5% 75%",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/joshna-jojo",
       },
       {
@@ -539,6 +545,7 @@ const EXECOM_2026_SECTIONS: ExecomSection[] = [
         id: 2,
         name: "Johns Jose",
         role: "Media Team Member",
+        imagePosition: "50% 0%",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/johns-jose",
       },
       {
@@ -551,6 +558,7 @@ const EXECOM_2026_SECTIONS: ExecomSection[] = [
         id: 4,
         name: "Jackson Philip",
         role: "Media Intern",
+        imagePosition: "50% 54%",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/jackson-philip",
       },
     ],

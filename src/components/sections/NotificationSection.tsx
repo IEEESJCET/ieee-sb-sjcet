@@ -1,9 +1,19 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bell, Calendar, Sparkles } from "lucide-react";
+import { ArrowUpRight, Bell, Calendar, Sparkles } from "lucide-react";
+import { ORDERED_EVENTS, type EventItem } from "@/config/events";
+import { getSocietiesBySlugs } from "@/config/societies";
 
-export default function NotificationSection() {
+interface NotificationSectionProps {
+  latestEvent?: EventItem;
+}
+
+export default function NotificationSection({
+  latestEvent = ORDERED_EVENTS[0],
+}: NotificationSectionProps) {
+  const societies = getSocietiesBySlugs(latestEvent.societies);
+
   return (
     <section id="notifications" className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-16 flex justify-center">
       {/* Outer Notification Box */}
@@ -15,13 +25,13 @@ export default function NotificationSection() {
       >
         {/* Top Header Area: "Notifications" */}
         <div
-          className="w-full flex items-center justify-center py-4 sm:py-5 lg:py-6 border-b"
+          className="w-full flex items-center justify-center py-3 sm:py-5 lg:py-6 border-b"
           style={{
             borderBottom: "3.323px solid #000000",
           }}
         >
           <div className="flex items-center gap-2 sm:gap-3">
-            <Bell className="w-6 h-6 sm:w-8 sm:h-8 text-black" />
+            <Bell className="w-5 h-5 sm:w-8 sm:h-8 text-black" />
             <h2 className="font-calsans text-black text-2xl sm:text-3xl lg:text-[40px] font-normal leading-normal text-center select-none">
               Notifications
             </h2>
@@ -29,75 +39,109 @@ export default function NotificationSection() {
         </div>
 
         {/* Content Area with Inner Gradient Box */}
-        <div className="w-full p-4 sm:p-6 lg:p-7 flex items-center justify-center">
+        <div className="w-full p-3 sm:p-6 lg:p-7 flex items-center justify-center">
           <div
-            className="w-full min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] rounded-[18px] sm:rounded-[22px] lg:rounded-[26px] flex flex-col lg:flex-row items-center justify-center lg:justify-between p-6 sm:p-8 lg:p-12 gap-8 lg:gap-12"
+            className="w-full min-h-[340px] sm:min-h-[440px] lg:min-h-[460px] rounded-[18px] sm:rounded-[22px] lg:rounded-[26px] flex flex-col lg:flex-row items-center justify-center lg:justify-between p-4 sm:p-8 lg:p-12 gap-5 sm:gap-8 lg:gap-12"
             style={{
               border: "0.96px solid #000000",
               background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
             }}
           >
-            {/* Left Item: Photo Box with Real Image */}
-            <div
-              className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[340px] aspect-square rounded-[18px] sm:rounded-[22px] lg:rounded-[26px] bg-white relative overflow-hidden shadow-md shrink-0 group"
+            {/* Left Item: Latest Event Poster */}
+            <Link
+              href="/events"
+              aria-label={`View ${latestEvent.title} in Events`}
+              className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[340px] aspect-square rounded-[16px] sm:rounded-[22px] lg:rounded-[26px] bg-[#060a1f] relative overflow-hidden shadow-md shrink-0 group block"
               style={{
                 border: "3.378px solid #000000",
               }}
             >
-              <Image
-                src="/images/notification-event.webp"
-                alt="Synora - IEEE ComSoc Kerala Chapter and IEEE SB SJCET"
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 768px) 280px, 340px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-xs font-semibold px-2.5 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Synora • Coming Soon</span>
-              </div>
-            </div>
+              {latestEvent.image ? (
+                <Image
+                  src={latestEvent.image}
+                  alt={latestEvent.alt || latestEvent.title}
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 768px) 260px, 340px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center p-6 text-center text-white font-calsans text-lg">
+                  {latestEvent.title}
+                </div>
+              )}
+            </Link>
 
-            {/* Right Item: What's Happening? + User Provided Content */}
+            {/* Right Item: Latest Event Update Details */}
             <div className="w-full lg:flex-1 flex flex-col items-center lg:items-start text-center lg:text-left text-white max-w-[560px]">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sky-200 text-xs sm:text-sm font-medium mb-3 sm:mb-4">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Stay Informed & Connected</span>
+              {/* Badges */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3 sm:mb-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sky-200 text-xs sm:text-sm font-medium">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>Latest Event Update</span>
+                </span>
+                {latestEvent.subtitle && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-xs font-sans font-medium">
+                    <Calendar className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <span>{latestEvent.subtitle}</span>
+                  </span>
+                )}
               </div>
 
-              {/* Title: What's Happening? */}
-              <h3 className="font-calsans text-white text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-normal leading-tight tracking-tight">
-                What’s Happening?
+              {/* Latest Event Title */}
+              <h3 className="font-calsans text-white text-2xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-normal leading-tight tracking-tight">
+                {latestEvent.title}
               </h3>
 
+              {/* Event Type / Speaker */}
+              {latestEvent.eventType && (
+                <p className="mt-2 font-calsans text-base sm:text-xl text-sky-200 leading-snug">
+                  {latestEvent.eventType}
+                </p>
+              )}
+
               {/* Description */}
-              <p className="mt-3 sm:mt-4 text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed font-sans">
-                Discover the latest updates, upcoming events, exciting opportunities, and important announcements from our IEEE community.
+              <p className="mt-3 text-white/90 text-sm sm:text-base leading-relaxed font-sans">
+                {latestEvent.description}
               </p>
 
-              {/* Pills / Highlights */}
-              <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2">
-                <span className="px-3 py-1 rounded-full bg-white/15 text-white text-xs sm:text-sm font-medium backdrop-blur-sm border border-white/10">
-                  ⚡ Technical Workshops
-                </span>
-                <span className="px-3 py-1 rounded-full bg-white/15 text-white text-xs sm:text-sm font-medium backdrop-blur-sm border border-white/10">
-                  🏆 Hackathons
-                </span>
-                <span className="px-3 py-1 rounded-full bg-white/15 text-white text-xs sm:text-sm font-medium backdrop-blur-sm border border-white/10">
-                  🌐 Global Webinars
-                </span>
-              </div>
+              {/* Organizing Society Pills */}
+              {societies.length > 0 && (
+                <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  {societies.map((society) => (
+                    <Link
+                      key={society.slug}
+                      href={`/societies/${society.slug}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-2.5 py-1 transition-colors"
+                    >
+                      <span className="inline-flex items-center justify-center rounded-full bg-white px-1.5 py-0.5 shrink-0">
+                        <Image
+                          src={society.logo}
+                          alt=""
+                          width={society.logoWidth}
+                          height={society.logoHeight}
+                          unoptimized
+                          className="h-3.5 w-auto max-w-[38px] object-contain"
+                        />
+                      </span>
+                      <span className="font-sans text-xs font-medium text-white">
+                        {society.shortName}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-sky-200 shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              )}
 
               {/* CTA Link */}
-              <div className="mt-6 sm:mt-7">
+              <div className="mt-5 sm:mt-7">
                 <Link
-                  href="#events"
+                  href="/events"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-neutral-900 text-sm font-semibold hover:bg-neutral-100 transition-colors shadow-sm"
                 >
                   <Calendar className="w-4 h-4 text-sky-700" />
-                  <span>View All Announcements</span>
+                  <span>View All Events</span>
                 </Link>
               </div>
             </div>

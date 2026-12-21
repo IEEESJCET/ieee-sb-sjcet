@@ -1,13 +1,27 @@
+export const SOCIETY_SLUGS = [
+  "cs",
+  "wie",
+  "pes",
+  "comsoc",
+  "ras",
+  "ias",
+  "sight",
+] as const;
+
+export type SocietySlug = (typeof SOCIETY_SLUGS)[number];
+
 export interface SocietyExecomMember {
   name: string;
   position: string;
   image?: string;
   profileUrl: string;
   imagePosition?: string;
+  imageScale?: number;
+  imageOrigin?: string;
 }
 
 export interface SocietyConfig {
-  slug: string;
+  slug: SocietySlug;
   name: string;
   shortName: string;
   chapterName: string;
@@ -16,10 +30,11 @@ export interface SocietyConfig {
   logoHeight: number;
   tagline?: string;
   about?: string;
+  learnMoreUrl?: string;
   execom?: SocietyExecomMember[];
 }
 
-export const SOCIETIES: Record<string, SocietyConfig> = {
+export const SOCIETIES: Record<SocietySlug, SocietyConfig> = {
   cs: {
     slug: "cs",
     name: "IEEE Computer Society",
@@ -30,6 +45,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     logoHeight: 120,
     about:
       "IEEE CS SBC SJCET is a student-driven technical community that brings together students passionate about computer science and emerging technologies. Through technical sessions, workshops, coding activities, competitions, and collaborative initiatives, the chapter encourages students to strengthen their skills, explore new technologies, and connect academic learning with real-world applications. It aims to foster innovation, professional growth, and a strong culture of continuous learning among aspiring technology professionals.",
+    learnMoreUrl: "https://www.computer.org/",
     execom: [
       {
         name: "Prof. Chintu Maria Thomas",
@@ -78,6 +94,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     logoHeight: 120,
     about:
       "IEEE WIE SBC SJCET is a vibrant community committed to empowering women in engineering, technology, and innovation. Through technical programmes, leadership initiatives, and networking opportunities, we encourage students to learn, connect, and grow. The chapter provides a platform for women to explore their potential, share ideas, and become confident future leaders.",
+    learnMoreUrl: "https://wie.ieee.org/",
     execom: [
       {
         name: "Prof. Akhila Lakshmi R",
@@ -98,7 +115,9 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
         position: "WIE Vice Chair",
         image: "/images/joshna-jojo.webp",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/joshna-jojo",
-        imagePosition: "50% 72%",
+        imagePosition: "50% 100%",
+        imageScale: 1.9,
+        imageOrigin: "42.5% 75%",
       },
       {
         name: "Aiswarya S",
@@ -119,6 +138,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     logoHeight: 120,
     about:
       "IEEE PES SBC SJCET is a student-driven technical community focused on exploring the evolving field of power and energy. Through technical sessions, workshops, competitions, and hands-on activities, the chapter provides students with opportunities to learn about power systems, renewable energy, smart grids, and emerging technologies. It encourages members to connect theoretical knowledge with practical applications while developing the skills needed to contribute to a sustainable energy future.",
+    learnMoreUrl: "https://ieee-pes.org/",
     execom: [
       {
         name: "Prof. Shanooga Chandran",
@@ -202,6 +222,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     tagline: "The RAS Way!",
     about:
       "IEEE RAS SBC SJCET is a student-driven platform bringing together curious minds passionate about robotics, automation, artificial intelligence, and emerging technologies. Its mission is to create opportunities for students to learn, experiment, innovate, and build through technical sessions, workshops, competitions, and hands-on experiences. Through collaboration and continuous learning, it aims to nurture creativity, practical skills, and a spirit of innovation for shaping the future of robotics.",
+    learnMoreUrl: "https://www.ieee-ras.org/",
     execom: [
       {
         name: "Dr. Arun P",
@@ -243,6 +264,7 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     logoHeight: 120,
     about:
       "IEEE IAS SBC SJCET is a student-driven technical community that connects engineering knowledge with real-world industrial applications, fostering innovation, practical learning, and professional growth in electrical and industrial technologies. Through technical sessions, workshops, competitions, and hands-on activities, the chapter encourages students to bridge theory with practice. It also inspires members to explore safe, sustainable, reliable, and smart technologies that shape the future of industry.",
+    learnMoreUrl: "https://ias.ieee.org/",
     execom: [
       {
         name: "Prof. Sanju Sebastian",
@@ -270,7 +292,9 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
         position: "Secretary of IAS",
         image: "/images/janet-jojo.webp",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/janet-jojo",
-        imagePosition: "50% 42%",
+        imagePosition: "50% 43%",
+        imageScale: 2.8,
+        imageOrigin: "51% 42%",
       },
     ],
   },
@@ -316,3 +340,18 @@ export const SOCIETIES: Record<string, SocietyConfig> = {
     ],
   },
 };
+
+export function isSocietySlug(value: string): value is SocietySlug {
+  return (SOCIETY_SLUGS as readonly string[]).includes(value);
+}
+
+export function getSocietyBySlug(slug: string): SocietyConfig | undefined {
+  return isSocietySlug(slug) ? SOCIETIES[slug] : undefined;
+}
+
+export function getSocietiesBySlugs(slugs?: SocietySlug[]): SocietyConfig[] {
+  if (!slugs || slugs.length === 0) return [];
+  return slugs
+    .map((slug) => SOCIETIES[slug])
+    .filter((society): society is SocietyConfig => Boolean(society));
+}
