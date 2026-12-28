@@ -10,6 +10,8 @@ export const GALLERY_KNOWN_TITLES: Record<string, string> = {
   "tesseract-9": "Tesseract 9.0",
   "tesseract-9.webp": "Tesseract 9.0",
   "ieee-sb-fountain-team": "IEEE SB SJCET Team",
+  "prayana-innobot": "Prayana Innobot",
+  "prayana-skillforge": "Prayana Skillforge",
 };
 
 export function formatGalleryTitle(filename: string): string | undefined {

@@ -54,12 +54,14 @@ function inferSocietiesFromFilename(filename: string): SocietySlug[] {
     matched.add("cs");
   }
   if (
-    normalized.includes("beyond device") ||
     normalized.includes("beyond robotics") ||
     normalized.includes("al robotics") ||
     normalized.includes("ai robotics")
   ) {
     matched.add("ras");
+  }
+  if (normalized.includes("beyond device")) {
+    matched.add("ias");
   }
   if (normalized.includes("ai smart management")) {
     matched.add("pes");

@@ -28,6 +28,7 @@ export interface SocietyConfig {
   logo: string;
   logoWidth: number;
   logoHeight: number;
+  logoScale?: number;
   tagline?: string;
   about?: string;
   learnMoreUrl?: string;
@@ -178,6 +179,7 @@ export const SOCIETIES: Record<SocietySlug, SocietyConfig> = {
     logo: "/logos/comsoc-black.svg",
     logoWidth: 320,
     logoHeight: 120,
+    logoScale: 0.65,
     about:
       "IEEE ComSoc is the leading global organization dedicated to advancing communication technologies. With over 30,000 members worldwide, it serves as a trusted source for information, networking, and professional development for researchers, engineers, educators, and industry professionals. Our mission is to promote the advancement of communication systems and technologies and support the professional growth of our members. Through conferences, publications, and educational programs, we provide a platform for innovation, collaboration, and leadership in the field of communications.",
     execom: [

@@ -93,6 +93,11 @@ export function matchMemberImage<T extends { name: string; image?: string }>(
     nameTokens.length > 0
       ? candidateFiles.find((f) =>
           nameTokens.every((t) => f.tokens.includes(t))
+        ) ||
+        candidateFiles.find(
+          (f) =>
+            f.tokens.length >= 2 &&
+            f.tokens.every((t) => nameTokens.includes(t))
         )
       : undefined;
 
