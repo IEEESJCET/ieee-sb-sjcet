@@ -14,24 +14,16 @@ export default function Footer() {
           {/* Left Column: Logo + Brand + Description */}
           <div className="w-full lg:max-w-[250px] xl:max-w-[340px] flex flex-col gap-2.5 sm:gap-3">
             {/* Logo and Brand */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="flex items-center">
               <Image
-                src="/icons/ieee-black.webp"
-                alt="IEEE Logo"
-                width={150}
-                height={50}
-                className="object-contain h-7 sm:h-8 w-auto invert mix-blend-screen shrink-0"
+                src="/icons/ieeesb logo white (2).webp"
+                alt="IEEE Student Branch SJCET Palai"
+                width={360}
+                height={105}
+                unoptimized
+                className="object-contain object-left h-14 sm:h-16 lg:h-[68px] w-auto max-w-full mix-blend-screen shrink-0"
                 style={{ width: "auto" }}
               />
-              <div className="h-7 sm:h-8 w-[1.5px] bg-white/80 shrink-0" aria-hidden="true" />
-              <div className="flex flex-col justify-center leading-none">
-                <span className="font-sans text-[9px] sm:text-[10px] font-medium tracking-[0.22em] text-white/95 uppercase">
-                  STUDENT BRANCH
-                </span>
-                <span className="font-sans text-sm sm:text-lg font-semibold tracking-wide text-white uppercase mt-0.5">
-                  SJCET PALAI
-                </span>
-              </div>
             </div>
 
             {/* Description matching the reference text spirit */}
