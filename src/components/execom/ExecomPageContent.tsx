@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import {
   EXECOM_YEAR_LIST,
   type ExecomMember,
+  type ExecomSection,
   type ExecomYearConfig,
 } from "@/config/execom";
 
@@ -16,9 +17,11 @@ interface ExecomPageContentProps {
 function ExecomMemberCard({
   member,
   isSingle = false,
+  columns = 5,
 }: {
   member: ExecomMember;
   isSingle?: boolean;
+  columns?: 5 | 6;
 }) {
   const cardVisual = (
     <>
@@ -64,7 +67,9 @@ function ExecomMemberCard({
 
   const cardWidthClass = isSingle
     ? "w-full max-w-[220px]"
-    : "w-[calc(50%-0.375rem)] max-w-[210px] sm:w-[calc(50%-0.65rem)] sm:max-w-[240px] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1.05rem)] lg:max-w-[245px]";
+    : columns === 6
+      ? "w-[calc(50%-0.375rem)] max-w-[210px] sm:w-[calc(50%-0.65rem)] sm:max-w-[240px] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(16.6667%-1.1rem)] lg:max-w-[245px]"
+      : "w-[calc(50%-0.375rem)] max-w-[210px] sm:w-[calc(50%-0.65rem)] sm:max-w-[240px] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1.05rem)] lg:max-w-[245px]";
 
   return (
     <div className={`flex flex-col items-center min-w-0 ${cardWidthClass}`}>
@@ -97,9 +102,11 @@ function ExecomMemberCard({
 function ExecomSectionContainer({
   title,
   members,
+  columns = 5,
 }: {
   title: string;
   members: ExecomMember[];
+  columns?: 5 | 6;
 }) {
   return (
     <section className="w-full flex justify-center">
@@ -128,6 +135,7 @@ function ExecomSectionContainer({
               key={`${member.id}-${member.name}-${member.role}`}
               member={member}
               isSingle={members.length === 1}
+              columns={columns}
             />
           ))}
         </div>
@@ -137,7 +145,7 @@ function ExecomSectionContainer({
 }
 
 export default function ExecomPageContent({ execom }: ExecomPageContentProps) {
-  const sections =
+  const sections: ExecomSection[] =
     execom.sections && execom.sections.length > 0
       ? execom.sections
       : [
@@ -190,6 +198,7 @@ export default function ExecomPageContent({ execom }: ExecomPageContentProps) {
             key={section.id}
             title={section.title}
             members={section.members}
+            columns={section.columns}
           />
         ))}
       </main>

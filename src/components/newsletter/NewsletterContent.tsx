@@ -19,22 +19,22 @@ export default function NewsletterContent({
           : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <section className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 sm:pt-10 lg:pt-14 pb-12 sm:pb-20 lg:pb-28 flex flex-col items-center">
+    <section className="w-full max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 lg:pt-10 pb-12 sm:pb-16 lg:pb-24 flex flex-col items-center">
       {/* Title */}
-      <div className="w-full max-w-[900px] flex flex-col items-center justify-center mb-6 sm:mb-12 text-center">
-        <h1 className="font-calsans text-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-none tracking-tight select-none">
+      <div className="w-full max-w-[900px] flex flex-col items-center justify-center mb-5 sm:mb-8 text-center">
+        <h1 className="font-calsans text-black text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-normal leading-none tracking-tight select-none">
           Newsletter
         </h1>
-        <p className="mt-3 sm:mt-4 text-neutral-700 text-sm sm:text-base lg:text-lg font-sans max-w-2xl">
+        <p className="mt-2.5 sm:mt-3 text-neutral-700 text-xs sm:text-sm lg:text-base font-sans max-w-2xl">
           Explore the latest editions, stories, highlights, and updates from the IEEE Student Branch SJCET Palai newsletter.
         </p>
       </div>
 
       {/* Gradient Container */}
       <div
-        className="w-full rounded-[20px] sm:rounded-[24px] lg:rounded-[26px] p-4 sm:p-10 lg:p-12 shadow-xl"
+        className="w-full rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] p-4 sm:p-7 lg:p-8 shadow-lg"
         style={{
-          border: "3.005px solid #000000",
+          border: "1px solid #000000",
           background: "linear-gradient(180deg, #000000 0%, #0066AF 100%)",
         }}
       >

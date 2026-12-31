@@ -45,7 +45,15 @@ const LOGOS: LogoItem[] = [
     width: 310,
     height: 110,
   },
+  {
+    name: "IEEE Communications Society (ComSoc)",
+    src: "/logos/comsoc-black.svg",
+    width: 300,
+    height: 110,
+  },
 ];
+
+const TRACK_COPIES = [1, 2, 3] as const;
 
 export default function LogoTrack() {
   return (
@@ -53,62 +61,30 @@ export default function LogoTrack() {
       <div className="w-full flex items-center h-[110px] sm:h-[130px] lg:h-[150px] overflow-hidden">
         {/* Continuous Infinite Marquee Track moving from Right to Left */}
         <div className="flex items-center animate-logo-track shrink-0">
-          {/* First set of logos */}
-          <div className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0">
-            {LOGOS.map((logo, index) => (
-              <div
-                key={`logo-1-${index}`}
-                className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={logo.width}
-                  height={logo.height}
-                  className="object-contain max-h-full w-auto"
-                  style={{ width: "auto", height: "auto" }}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Duplicate set for 100% seamless infinite scroll */}
-          <div className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0" aria-hidden="true">
-            {LOGOS.map((logo, index) => (
-              <div
-                key={`logo-2-${index}`}
-                className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={logo.width}
-                  height={logo.height}
-                  className="object-contain max-h-full w-auto"
-                  style={{ width: "auto", height: "auto" }}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Third set to ensure ultra-wide screens never run out of elements */}
-          <div className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0" aria-hidden="true">
-            {LOGOS.map((logo, index) => (
-              <div
-                key={`logo-3-${index}`}
-                className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={logo.width}
-                  height={logo.height}
-                  className="object-contain max-h-full w-auto"
-                  style={{ width: "auto", height: "auto" }}
-                />
-              </div>
-            ))}
-          </div>
+          {TRACK_COPIES.map((copy) => (
+            <div
+              key={`logo-set-${copy}`}
+              className="flex items-center gap-10 sm:gap-14 lg:gap-20 px-6 sm:px-10 lg:px-14 shrink-0"
+              aria-hidden={copy > 1 || undefined}
+            >
+              {LOGOS.map((logo, index) => (
+                <div
+                  key={`logo-${copy}-${index}`}
+                  className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    width={logo.width}
+                    height={logo.height}
+                    unoptimized={logo.src.endsWith(".svg")}
+                    className="object-contain max-h-full w-auto"
+                    style={{ width: "auto", height: "auto" }}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

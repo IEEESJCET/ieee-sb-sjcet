@@ -17,7 +17,7 @@ export default function EventsContent({
   return (
     <section className="w-full max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-14 pb-12 sm:pb-20 lg:pb-28 flex flex-col items-center">
       {/* Title: Events */}
-      <div className="w-full max-w-[1016px] flex flex-col items-center justify-center mb-6 sm:mb-8 text-center">
+      <div className="w-full max-w-[1016px] flex flex-col items-center justify-center mb-8 sm:mb-10 text-center">
         <h1 className="font-calsans text-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal leading-none tracking-tight select-none">
           Events
         </h1>
@@ -25,14 +25,6 @@ export default function EventsContent({
           Explore technical talks, workshops, sessions, and flagship events
           organized by IEEE Student Branch SJCET Palai and its societies.
         </p>
-      </div>
-
-      {/* Total Events Count Pill */}
-      <div className="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-6 sm:mb-8">
-        <div className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-sans text-xs sm:text-sm font-semibold border bg-[#0066AF] text-white border-[#0066AF] shadow-sm">
-          <span>All Events</span>
-          <span className="text-[11px] opacity-80">({items.length})</span>
-        </div>
       </div>
 
       {/* Grid or Empty State */}

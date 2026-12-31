@@ -180,6 +180,16 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Melbi Mariam Chandy, Linta John, Sneha Shaji (S6 CSE), Anakha Saibyan and Reenu Roji (S2 EEE) received the IEEE Women in Engineering Scholarship 2024, funded by the CSR initiatives of Quest Global.",
   },
   {
+    id: 28,
+    recipient: "Nandana Anil, Akhila George, Delphy Joseph, Surya S Nair, Reenu Roji & Merin Daniel",
+    title: "IEEE WIE Scholarship 2024–25",
+    subtitle: "IEEE Women in Engineering",
+    image: "/images/wiescholarship.webp",
+    alt: "Six SJCET students awarded the IEEE WIE Scholarship 2024-25",
+    description:
+      "Nandana Anil, Akhila George, Delphy Joseph, Surya S Nair, Reenu Roji (S5 EEE) and Merin Daniel (S5 CSE) received the IEEE Women in Engineering Scholarship 2024–25, funded by the CSR initiatives of Quest Global.",
+  },
+  {
     id: 18,
     recipient: "Blesson Karikulammalayil Tomy",
     title: "Travel Grant — Student Tech Leadership Summit 2024",

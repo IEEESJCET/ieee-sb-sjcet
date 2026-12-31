@@ -22,6 +22,30 @@ export function normalizeEventKey(value: string): string {
 
 export const ORDERED_EVENTS: EventItem[] = [
   {
+    id: 62,
+    key: "synora 21",
+    title: "Synora — Successfully Completed!",
+    subtitle: "Synora • Oct 30–31 • SJCET, Palai",
+    eventType: "Event Wrap-Up • IEEE ComSoc SBC SJCET",
+    image: "/events/Synora_21.webp",
+    alt: "Synora Successfully Completed group photo at SJCET, Palai",
+    societies: ["comsoc"],
+    description:
+      "Synora, organized by IEEE ComSoc SBC SJCET in association with IEEE ComSoc Kerala Chapter on 30–31 October 2026 at St. Joseph's College of Engineering and Technology, Palai, concluded successfully with participants, speakers, and faculty.",
+  },
+  {
+    id: 63,
+    key: "synora 20",
+    title: "Synora — Project Expo Winners",
+    subtitle: "Synora • Oct 30–31 • SJCET, Palai",
+    eventType: "Winners Announcement • Project Expo",
+    image: "/events/Synora_20.webp",
+    alt: "Synora Project Expo Winners announcement poster",
+    societies: ["comsoc"],
+    description:
+      "Winners of the Synora Project Expo: First Prize — Team Yooo (Jithin Biju); Second Prize — Team Slopex (Adithyan Lal, MN Ahamed Yaseen, George Mathew); Third Prize — Team Maze X (Manu Kumar M, Vivaan Jo Varghese).",
+  },
+  {
     id: 1,
     key: "blesson talk",
     title: "Becoming an AI-Augmented Engineer",
@@ -653,9 +677,21 @@ export const ORDERED_EVENTS: EventItem[] = [
     eventType: "Webinar — Athul KS",
     image: "/events/Beyond_Device.webp",
     alt: "Beyond Devices: Exploring IoT, Industry Applications, and Career Opportunities webinar by Athul KS",
-    societies: ["ras"],
+    societies: ["ias"],
     description:
       "Webinar held on 11 July 2026 (8:00 PM – 9:00 PM) featuring Athul KS (Senior Software Engineer – Firmware) exploring IoT, industry applications, and career opportunities.",
+  },
+  {
+    id: 64,
+    key: "tech pluse",
+    title: "TECHPULSE — Quiz On Tech & Sustainability",
+    subtitle: "15 July 2026 • 3:30 PM – 4:15 PM • Seminar Hall, St Peter's Block",
+    eventType: "Quiz Competition — Individual Participation Only",
+    image: "/events/Tech_Pluse.webp",
+    alt: "TECHPULSE Quiz on Tech and Sustainability by IEEE SIGHT SBC SJCET",
+    societies: ["sight"],
+    description:
+      "IEEE SIGHT SBC SJCET presents TECHPULSE, a Quiz on Tech & Sustainability held on 15 July 2026 (3:30 PM – 4:15 PM) at Seminar Hall, St Peter's Block (Individual Participation Only) with exciting rewards for the top winners.",
   },
   {
     id: 54,

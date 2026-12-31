@@ -41,16 +41,28 @@ export default function SocietyPageContent({
           {/* Logo & <Content> Side-by-Side */}
           <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-12 py-2 sm:py-4">
             {/* Left: Respective Society Logo */}
-            <div className="relative w-full flex items-center justify-center shrink-0 max-w-[260px] sm:max-w-[380px] md:w-[42%] md:max-w-[420px] lg:max-w-[450px] h-[100px] sm:h-[150px] lg:h-[175px]">
-              <Image
-                src={society.logo}
-                alt={`${society.name} Logo`}
-                fill
-                unoptimized
-                priority
-                sizes="(max-width: 768px) 85vw, 450px"
-                className="object-contain transition-transform hover:scale-105"
-              />
+            <div className="w-full flex items-center justify-center shrink-0 max-w-[260px] sm:max-w-[380px] md:w-[42%] md:max-w-[420px] lg:max-w-[450px] h-[100px] sm:h-[150px] lg:h-[175px]">
+              <div
+                className="relative w-full h-full"
+                style={
+                  society.logoScale
+                    ? {
+                        width: `${society.logoScale * 100}%`,
+                        height: `${society.logoScale * 100}%`,
+                      }
+                    : undefined
+                }
+              >
+                <Image
+                  src={society.logo}
+                  alt={`${society.name} Logo`}
+                  fill
+                  unoptimized
+                  priority
+                  sizes="(max-width: 768px) 85vw, 450px"
+                  className="object-contain transition-transform hover:scale-105"
+                />
+              </div>
             </div>
 
             {/* Right: Content text */}
