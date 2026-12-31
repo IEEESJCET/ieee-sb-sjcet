@@ -50,7 +50,7 @@ const NAV_LINKS: NavLinkItem[] = [
   { name: "Events", href: "/events", activePrefix: "/events" },
   { name: "Annual Report", href: "/annual-reports", activePrefix: "/annual-reports" },
   { name: "Newsletter", href: "/newsletter", activePrefix: "/newsletter" },
-  { name: "SBA", href: "/#sba" },
+  { name: "SBA", href: "/sba", activePrefix: "/sba" },
 ];
 
 export default function Navbar() {
@@ -88,26 +88,18 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3"
+            className="flex items-center"
           >
             <Image
-              src="/icons/ieee-black.webp"
-              alt="IEEE Logo"
-              width={130}
-              height={44}
+              src="/icons/ieeesb logo white (2).webp"
+              alt="IEEE Student Branch SJCET Palai"
+              width={360}
+              height={105}
               priority
-              className="object-contain h-6 sm:h-8 lg:h-9 w-auto shrink-0"
+              unoptimized
+              className="object-contain object-left h-12 sm:h-14 lg:h-[68px] w-auto invert mix-blend-multiply shrink-0"
               style={{ width: "auto" }}
             />
-            <div className="h-6 sm:h-8 lg:h-9 w-[1.5px] bg-black/80 shrink-0" aria-hidden="true" />
-            <div className="flex flex-col justify-center leading-none">
-              <span className="font-sans text-[8px] sm:text-[9px] lg:text-[10px] font-medium tracking-[0.16em] sm:tracking-[0.2em] text-black/85 uppercase whitespace-nowrap">
-                STUDENT BRANCH
-              </span>
-              <span className="font-sans text-[11px] sm:text-sm lg:text-[17px] font-bold tracking-wide text-black uppercase mt-0.5 whitespace-nowrap">
-                SJCET PALAI
-              </span>
-            </div>
           </Link>
         </div>
 

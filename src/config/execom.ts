@@ -673,7 +673,7 @@ const EXECOM_2025_SECTIONS: ExecomSection[] = [
   ]),
   buildSection("team-leads", "Team Leads", [
     { name: "Cathy Tomson", role: "MD Lead", image: '/execom25/Cathy_Tomson.webp' },
-    { name: "Andrea Tresa Tom", role: "Design Lead" },
+    { name: "Andrea Tresa Tom", role: "Design Lead", image: "/execom25/Andrea_Treasa.webp" },
     { name: "Annu Robin", role: "Content Lead" },
     { name: "Ben Jacob Mathew", role: "Media Team Lead" },
     { name: "Tims Tittus", role: "Web Lead", imagePosition: "50% 18%", image: "/execom25/tims-tittus.webp" },
@@ -742,7 +742,7 @@ const EXECOM_2024_SECTIONS: ExecomSection[] = [
     { name: "Abhinav Omanakuttan", role: "Vice Chair", imagePosition: "50% 42%", image: "/execom24/abhinav-omanakuttan.webp" },
   ]),
   buildSection("pes", "IEEE Power & Energy Society (PES)", [
-    { name: "Prof. Shanooga Chandran", role: "Chapter Advisor", imagePosition: "50% 18%" },
+    { name: "Prof. Shanooga Chandran", role: "Chapter Advisor", imagePosition: "50% 18%", image: "/execom24/shanooga.webp" },
     { name: "Suraj S", role: "Chairperson", image: "/execom24/Suraj.webp" },
     { name: "Davis Soy", role: "Secretary", image: "/execom24/Davis Soy .webp" },
     { name: "Pauls Xavier Puthangady", role: "Vice Chair", image: "/execom24/Pauls_Xavier.webp" },
@@ -855,7 +855,14 @@ const EXECOM_2023_SECTIONS: ExecomSection[] = [
     { name: "Aswin Jeev Johny", role: "MD Lead", image: "/execom23/Aswin_Jeev_Johny.webp" },
     { name: "Akshara Kalathil", role: "Design Lead", image: "/execom23/Aksharakalathil.webp" },
     { name: "Afna Ayshu Jaffin", role: "Design Mentor", image: "/execom23/Afna_Ayshu_Jaffin.webp" },
-    { name: "Joyal Saji", role: "Content Mentor", image: "/execom23/Joyal_Saji.webp" },
+    {
+      name: "Joyal Saji",
+      role: "Content Mentor",
+      image: "/execom23/Joyal_Saji.webp",
+      imagePosition: "50% 0%",
+      imageScale: 1.18,
+      imageOrigin: "65% 0%",
+    },
     { name: "Albin Sony", role: "Web Lead", image: "/execom23/Albin_Sony.webp" },
   ]),
   buildSection("md-team", "Membership Development Team", [
