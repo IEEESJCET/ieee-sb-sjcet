@@ -151,11 +151,10 @@ export default function HeroSection({ galleryItems = [] }: HeroSectionProps) {
             {slides.map((img, idx) => (
               <div
                 key={`${img.src}-${idx}`}
-                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                  safeActiveIndex === idx
-                    ? "opacity-100 z-10 pointer-events-auto"
-                    : "opacity-0 z-0 pointer-events-none"
-                }`}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${safeActiveIndex === idx
+                  ? "opacity-100 z-10 pointer-events-auto"
+                  : "opacity-0 z-0 pointer-events-none"
+                  }`}
               >
                 <Image
                   src={img.src}
@@ -181,17 +180,12 @@ export default function HeroSection({ galleryItems = [] }: HeroSectionProps) {
                 </span>
               </div>
 
-              <div className="pointer-events-auto shrink-0 flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/20">
-                {slides.length > 6 && (
-                  <span className="sm:hidden font-sans text-[11px] font-medium text-white px-0.5 whitespace-nowrap">
-                    {safeActiveIndex + 1} / {slides.length}
-                  </span>
-                )}
-                <div
-                  className={`${
-                    slides.length > 6 ? "hidden sm:flex" : "flex"
-                  } flex-wrap justify-end items-center gap-1.5 max-w-[220px] md:max-w-[300px]`}
-                >
+              <div
+                className={`pointer-events-auto shrink-0 items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/20 ${
+                  slides.length > 6 ? "hidden sm:flex" : "flex"
+                }`}
+              >
+                <div className="flex flex-wrap justify-end items-center gap-1.5 max-w-[220px] md:max-w-[300px]">
                   {slides.map((_, idx) => (
                     <button
                       key={idx}
@@ -201,11 +195,10 @@ export default function HeroSection({ galleryItems = [] }: HeroSectionProps) {
                         setActiveImage(idx);
                       }}
                       aria-label={`Go to image ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all ${
-                        safeActiveIndex === idx
-                          ? "w-5 bg-white"
-                          : "w-2 bg-white/50 hover:bg-white/80"
-                      }`}
+                      className={`h-2 rounded-full transition-all ${safeActiveIndex === idx
+                        ? "w-5 bg-white"
+                        : "w-2 bg-white/50 hover:bg-white/80"
+                        }`}
                     />
                   ))}
                 </div>

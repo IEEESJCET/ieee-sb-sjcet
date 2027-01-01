@@ -13,7 +13,7 @@ const TIER_BADGE: Record<SbaTier, string> = {
   coordinator: "Coordinator",
   "sub-sba": "Sub-SBA",
   "dept-ambassador": "Dept. Ambassador",
-  "class-rep": "Class Rep",
+  "class-rep": "Class Ambassador",
 };
 
 const TIER_BADGE_CLASSES: Record<SbaTier, string> = {
@@ -26,17 +26,14 @@ const TIER_BADGE_CLASSES: Record<SbaTier, string> = {
 
 function SbaMemberCard({
   member,
-  size = "default",
+  isSingle = false,
 }: {
   member: SbaMember;
-  size?: "featured" | "sub" | "default";
+  isSingle?: boolean;
 }) {
-  const widthClass =
-    size === "featured"
-      ? "w-full max-w-[235px] sm:max-w-[255px]"
-      : size === "sub"
-        ? "w-[calc(50%-0.375rem)] max-w-[220px] sm:w-[230px]"
-        : "w-[calc(50%-0.375rem)] max-w-[205px] sm:w-[195px] md:w-[210px] lg:w-[220px]";
+  const widthClass = isSingle
+    ? "w-full max-w-[225px]"
+    : "w-[calc(50%-0.375rem)] max-w-[210px] sm:w-[calc(50%-0.65rem)] sm:max-w-[230px] md:w-[calc(33.333%-0.85rem)] lg:w-[calc(20%-1.05rem)] lg:max-w-[235px]";
 
   return (
     <div className={`flex flex-col items-center min-w-0 ${widthClass}`}>
@@ -59,7 +56,7 @@ function SbaMemberCard({
               alt={`${member.name} — ${member.role}`}
               fill
               unoptimized
-              sizes="(max-width: 640px) 220px, 255px"
+              sizes="(max-width: 640px) 220px, 240px"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
               style={{ objectPosition: member.imagePosition || "50% 25%" }}
             />
@@ -90,20 +87,6 @@ function SbaMemberCard({
   );
 }
 
-function HierarchyConnector({ label }: { label?: string }) {
-  return (
-    <div className="flex flex-col items-center my-2 sm:my-3" aria-hidden="true">
-      <div className="w-[2px] h-5 sm:h-7 bg-sky-300/60" />
-      {label && (
-        <span className="px-3 py-0.5 rounded-full bg-white/10 border border-white/20 font-sans text-[10px] sm:text-[11px] tracking-wider uppercase text-sky-200">
-          {label}
-        </span>
-      )}
-      <div className="w-[2px] h-4 sm:h-6 bg-sky-300/60" />
-    </div>
-  );
-}
-
 function DepartmentUnit({
   ambassador,
   classReps,
@@ -113,26 +96,25 @@ function DepartmentUnit({
   classReps: SbaMember[];
   label?: string;
 }) {
+  const rowMembers = [ambassador, ...classReps];
+
   return (
     <div className="w-full flex flex-col items-center rounded-2xl border border-white/15 bg-black/25 p-4 sm:p-6">
       {label && (
-        <span className="mb-4 px-4 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 font-calsans text-sky-100 text-sm sm:text-base tracking-wide">
+        <span className="mb-5 px-4 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 font-calsans text-sky-100 text-sm sm:text-base tracking-wide">
           {label}
         </span>
       )}
 
-      <SbaMemberCard member={ambassador} size="sub" />
-
-      {classReps.length > 0 && (
-        <>
-          <HierarchyConnector label="Class Representatives" />
-          <div className="w-full max-w-4xl border-t border-sky-300/40 pt-5 flex flex-wrap justify-center gap-3 sm:gap-5">
-            {classReps.map((rep) => (
-              <SbaMemberCard key={rep.id} member={rep} />
-            ))}
-          </div>
-        </>
-      )}
+      <div className="w-full flex flex-wrap justify-center gap-3 sm:gap-5">
+        {rowMembers.map((member) => (
+          <SbaMemberCard
+            key={member.id}
+            member={member}
+            isSingle={rowMembers.length === 1}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -143,6 +125,8 @@ export default function SbaPageContent({
   subSbas,
   departments,
 }: SbaPageContentProps) {
+  const primaryLeadershipRow = [head, ...subSbas];
+
   return (
     <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 lg:pt-10 pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center gap-8 sm:gap-10">
       {/* Page Heading */}
@@ -151,8 +135,8 @@ export default function SbaPageContent({
           Student Branch Ambassadors
         </h1>
         <p className="mt-3 text-neutral-700 text-sm sm:text-base font-sans max-w-2xl">
-          The IEEE SB SJCET Palai Student Branch Ambassador (SBA) network bridging
-          students across every department and class.
+          IEEE Student Branch Ambassadors 2026–27 at IEEE SB SJCET Palai,
+          connecting students across every department and class.
         </p>
 
         {/* Department Jump Links */}
@@ -169,14 +153,17 @@ export default function SbaPageContent({
               href={`#${dept.id}`}
               className="px-3.5 py-1 rounded-full font-calsans text-xs sm:text-sm bg-white text-black border border-black/15 hover:border-[#0066AF] hover:text-[#0066AF] transition-colors"
             >
-              {dept.title.replace(" Department", "")}
+              {dept.title.replace(/ Departments?$/, "")}
             </a>
           ))}
         </div>
       </div>
 
-      {/* Tier 1 & Tier 2: SBA & Sub-SBA Hierarchy */}
-      <section id="sba-leadership" className="w-full flex justify-center scroll-mt-24">
+      {/* Leadership Section: Row 1 (SBA + Sub-SBAs) & Row 2 (Coordinators) */}
+      <section
+        id="sba-leadership"
+        className="w-full flex justify-center scroll-mt-24"
+      >
         <div
           className="w-full rounded-[20px] sm:rounded-[28px] p-4 sm:p-7 lg:p-9 flex flex-col items-center shadow-xl"
           style={{
@@ -184,44 +171,44 @@ export default function SbaPageContent({
           }}
         >
           <div
-            className="w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[480px] min-h-[46px] sm:min-h-[60px] rounded-[14px] sm:rounded-[20px] flex items-center justify-center px-5 py-2.5 shadow-md"
+            className="w-full max-w-[320px] sm:max-w-[460px] lg:max-w-[540px] min-h-[46px] sm:min-h-[60px] rounded-[14px] sm:rounded-[20px] flex items-center justify-center px-5 py-2.5 shadow-md"
             style={{
               background: "linear-gradient(0deg, #0066AF -31%, #010102 100%)",
             }}
           >
             <h2 className="font-calsans text-white text-base sm:text-xl lg:text-[26px] font-normal leading-tight tracking-wide text-center select-none">
-              SBA Leadership Hierarchy
+              IEEE Student Branch Ambassadors 2026–27
             </h2>
           </div>
 
-          {/* Tier 1: SBA */}
-          <div className="mt-6 sm:mt-8 flex justify-center w-full">
-            <SbaMemberCard member={head} size="featured" />
-          </div>
-
-          {coordinators.length > 0 && (
-            <>
-              <HierarchyConnector label="Operations & Program Coordinators" />
-              <div className="w-full max-w-4xl border-t border-sky-300/40 pt-6 flex flex-wrap justify-center gap-4 sm:gap-7">
-                {coordinators.map((coord) => (
-                  <SbaMemberCard key={coord.id} member={coord} size="sub" />
-                ))}
-              </div>
-            </>
-          )}
-
-          <HierarchyConnector label="Sub Student Branch Ambassadors" />
-
-          {/* Tier 2: Sub-SBAs */}
-          <div className="w-full max-w-4xl border-t border-sky-300/40 pt-6 flex flex-wrap justify-center gap-4 sm:gap-7">
-            {subSbas.map((sub) => (
-              <SbaMemberCard key={sub.id} member={sub} size="sub" />
+          {/* Row 1: SBA + Sub-SBAs 1, 2, 3 in one straight row */}
+          <div className="mt-6 sm:mt-8 w-full flex flex-wrap justify-center gap-3 sm:gap-5">
+            {primaryLeadershipRow.map((member) => (
+              <SbaMemberCard key={member.id} member={member} />
             ))}
           </div>
+
+          {/* Row 2: SBA Coordinators in one straight row */}
+          {coordinators.length > 0 && (
+            <div className="mt-7 sm:mt-9 pt-7 sm:pt-8 border-t border-white/15 w-full flex flex-col items-center">
+              <span className="mb-5 px-4 py-1 rounded-full bg-white/10 border border-white/20 font-sans text-[11px] sm:text-xs font-medium tracking-wider uppercase text-sky-200">
+                SBA Coordinators
+              </span>
+              <div className="w-full flex flex-wrap justify-center gap-3 sm:gap-5">
+                {coordinators.map((coord) => (
+                  <SbaMemberCard
+                    key={coord.id}
+                    member={coord}
+                    isSingle={coordinators.length === 1}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Tier 3 & Tier 4: Department Sections */}
+      {/* Department Sections: Each Unit (Dept. Ambassador + Class Ambassadors) in one straight row */}
       {departments.map((dept) => (
         <section
           key={dept.id}
@@ -238,17 +225,14 @@ export default function SbaPageContent({
             <div
               className="w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[480px] min-h-[46px] sm:min-h-[60px] rounded-[14px] sm:rounded-[20px] flex flex-col items-center justify-center px-5 py-2.5 shadow-md"
               style={{
-                background: "linear-gradient(0deg, #0066AF -31%, #010102 100%)",
+                background:
+                  "linear-gradient(0deg, #0066AF -31%, #010102 100%)",
               }}
             >
               <h2 className="font-calsans text-white text-base sm:text-xl lg:text-[26px] font-normal leading-tight tracking-wide text-center select-none">
                 {dept.title}
               </h2>
             </div>
-
-            <span className="mt-3 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 font-sans text-xs sm:text-sm text-sky-100 text-center">
-              Sub-SBA Lead: <strong className="font-semibold text-white">{dept.subSbaName}</strong>
-            </span>
 
             <div className="w-full mt-6 flex flex-col gap-6">
               {dept.batches ? (

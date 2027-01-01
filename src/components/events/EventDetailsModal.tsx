@@ -117,7 +117,7 @@ export default function EventDetailsModal({
             </div>
           )}
 
-          <p className="font-sans text-sm sm:text-base text-white/90 leading-relaxed mt-1">
+          <p className="font-sans text-sm sm:text-base text-white/90 leading-relaxed mt-1 whitespace-pre-line">
             {event.description}
           </p>
         </div>

@@ -6,6 +6,7 @@ interface LogoItem {
   width: number;
   height: number;
   className?: string;
+  imageClassName?: string;
 }
 
 const LOGOS: LogoItem[] = [
@@ -20,6 +21,9 @@ const LOGOS: LogoItem[] = [
     src: "/logos/RAS.webp",
     width: 280,
     height: 110,
+    className:
+      "h-[80px] sm:h-[100px] lg:h-[116px] w-auto max-w-[225px] sm:max-w-[300px] lg:max-w-[360px] mx-1 sm:mx-2",
+    imageClassName: "h-full",
   },
   {
     name: "IEEE Industry Applications Society (IAS)",
@@ -70,7 +74,10 @@ export default function LogoTrack() {
               {LOGOS.map((logo, index) => (
                 <div
                   key={`logo-${copy}-${index}`}
-                  className="flex items-center justify-center shrink-0 h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px] transition-transform duration-300 hover:scale-105"
+                  className={`flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105 ${
+                    logo.className ??
+                    "h-[50px] sm:h-[65px] lg:h-[75px] w-auto max-w-[150px] sm:max-w-[200px] lg:max-w-[240px]"
+                  }`}
                 >
                   <Image
                     src={logo.src}
@@ -78,8 +85,12 @@ export default function LogoTrack() {
                     width={logo.width}
                     height={logo.height}
                     unoptimized={logo.src.endsWith(".svg")}
-                    className="object-contain max-h-full w-auto"
-                    style={{ width: "auto", height: "auto" }}
+                    className={`object-contain max-h-full w-auto ${logo.imageClassName ?? ""}`}
+                    style={
+                      logo.imageClassName
+                        ? { width: "auto" }
+                        : { width: "auto", height: "auto" }
+                    }
                   />
                 </div>
               ))}
