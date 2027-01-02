@@ -9,6 +9,16 @@ export interface ResolvedSbaData {
   departments: SbaDepartment[];
 }
 
+function resolveSbaMember(
+  member: SbaMember,
+  candidateFiles: Awaited<ReturnType<typeof loadCandidateImages>>
+): SbaMember {
+  if (member.image === "") {
+    return { ...member, image: undefined };
+  }
+  return matchMemberImage(member, candidateFiles);
+}
+
 /**
  * Resolves SBA member portraits from `public/SBA`, `public/sba`, `public/images/sba`, or `public/images`.
  */
@@ -39,24 +49,24 @@ export async function resolveSbaData(
   ]);
 
   return {
-    head: matchMemberImage(head, candidateFiles),
+    head: resolveSbaMember(head, candidateFiles),
     coordinators: coordinators.map((member) =>
-      matchMemberImage(member, candidateFiles)
+      resolveSbaMember(member, candidateFiles)
     ),
-    subSbas: subSbas.map((member) => matchMemberImage(member, candidateFiles)),
+    subSbas: subSbas.map((member) => resolveSbaMember(member, candidateFiles)),
     departments: departments.map((dept) => ({
       ...dept,
       ambassador: dept.ambassador
-        ? matchMemberImage(dept.ambassador, candidateFiles)
+        ? resolveSbaMember(dept.ambassador, candidateFiles)
         : undefined,
       classReps: dept.classReps?.map((member) =>
-        matchMemberImage(member, candidateFiles)
+        resolveSbaMember(member, candidateFiles)
       ),
       batches: dept.batches?.map((batch) => ({
         ...batch,
-        ambassador: matchMemberImage(batch.ambassador, candidateFiles),
+        ambassador: resolveSbaMember(batch.ambassador, candidateFiles),
         classReps: batch.classReps.map((member) =>
-          matchMemberImage(member, candidateFiles)
+          resolveSbaMember(member, candidateFiles)
         ),
       })),
     })),

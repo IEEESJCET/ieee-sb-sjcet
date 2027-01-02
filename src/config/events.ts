@@ -22,6 +22,17 @@ export function normalizeEventKey(value: string): string {
 
 export const ORDERED_EVENTS: EventItem[] = [
   {
+    id: 65,
+    key: "tesseract 10 1",
+    title: "TESSERACT 10.0⚡",
+    subtitle: "IEEE SB SJCET • Coming Soon",
+    eventType: "Teaser Announcement",
+    image: "/events/tesseract_10_1.webp",
+    alt: "TESSERACT 10.0 teaser poster — IEEE SB SJCET",
+    description:
+      "“Explore. Dream. Discover.” — Mark Twain\n\nTESSERACT 10.0⚡\n\nSomething BIG is coming…\n\nGet ready for a whole new world of innovation, ideas, and experiences!\n\nSTAY TUNED⌛😉",
+  },
+  {
     id: 62,
     key: "synora 21",
     title: "Synora — Successfully Completed!",

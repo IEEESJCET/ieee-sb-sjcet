@@ -102,7 +102,7 @@ export default function NotificationSection({
               )}
 
               {/* Description */}
-              <p className="mt-3 text-white/90 text-sm sm:text-base leading-relaxed font-sans">
+              <p className="mt-3 text-white/90 text-sm sm:text-base leading-relaxed font-sans whitespace-pre-line">
                 {latestEvent.description}
               </p>
 

@@ -15,7 +15,7 @@ import { resolveSbaData } from "@/lib/sba";
 export const metadata: Metadata = {
   title: "Student Branch Ambassadors (SBA)",
   description:
-    "Meet the Student Branch Ambassadors, Sub-SBAs, Department Ambassadors, and Class Representatives of IEEE Student Branch SJCET Palai.",
+    "Meet the Student Branch Ambassadors, Coordinators, Sub-SBAs, Department Ambassadors, and Class Ambassadors of IEEE Student Branch SJCET Palai.",
 };
 
 async function SbaAsyncContent() {
