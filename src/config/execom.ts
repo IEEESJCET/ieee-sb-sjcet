@@ -79,6 +79,7 @@ const EXECOM_2026_SECTIONS: ExecomSection[] = [
         id: 6,
         name: "Joshuva Xaivier",
         role: "Technical Coordinator",
+        image: "/images/Joshua.webp",
         profileUrl: "https://execom-ieee.vercel.app/execom/2026-27/joshua-xavier-thomas",
       },
       {
